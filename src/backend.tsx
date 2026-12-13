@@ -84,8 +84,10 @@ export class ApiError extends Error {
   constructor(readonly status: number, message: string) {super(message);}
 }
 const apiOrigin = (import.meta.env.VITE_CITADEL_API_ORIGIN || '').replace(/\/$/, '');
+export const apiUrl = (path: string) => apiOrigin + '/api' + path;
+export const streamUrl = (path: string) => (apiOrigin || window.location.origin).replace(/^http/, 'ws') + '/api' + path;
 async function request<T>(path: string, body?: object, headers?: Record<string,string>): Promise<T> {
-  const response = await fetch(apiOrigin+'/api'+path, {
+  const response = await fetch(apiUrl(path), {
     cache:'no-store', signal:AbortSignal.timeout(18000),
     ...(body ? {method:'POST',headers:{'Content-Type':'application/json',...headers}, body:JSON.stringify(body)} : {})
   });
@@ -157,9 +159,7 @@ function useBackendState() {
     let retry: ReturnType<typeof setTimeout> | undefined;
     function connect() {
       if (disposed) return;
-      const protocol=window.location.protocol==='https:' ? 'wss:' : 'ws:';
-      const socketOrigin = apiOrigin ? apiOrigin.replace(/^http/, 'ws') : protocol+'//'+window.location.host;
-      socket=new WebSocket(socketOrigin+'/api/sessions/'+sessionId+'/stream?after='+cursor);
+      socket=new WebSocket(streamUrl('/sessions/'+sessionId+'/stream?after='+cursor));
       socket.onopen=()=>{if (!disposed) {setStream(true);setProblem('');}};
       socket.onmessage=message=>{
         if (disposed) return;

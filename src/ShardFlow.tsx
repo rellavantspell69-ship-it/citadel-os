@@ -1,5 +1,5 @@
 import {useEffect,useRef,useState,useSyncExternalStore} from 'react';
-import {useBackend} from './backend';
+import {apiUrl, streamUrl, useBackend} from './backend';
 import {PageHead} from './ui';
 import './shardflow.css';
 
@@ -36,7 +36,7 @@ function describe(event:Signal){
   return event.detail??'The simulator recorded this operation at the displayed tick.';
 }
 async function request(session:string,path:string,config:Config){
-  const res=await fetch('/api/sessions/'+session+'/research/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(config)});
+  const res=await fetch(apiUrl('/sessions/'+session+'/research/'+path),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(config)});
   if(!res.ok)throw new Error('Research service returned HTTP '+res.status+'.');
   return res.json();
 }
@@ -73,7 +73,7 @@ export function ResearchIntelligence(){
 }
 function streamBenchmark(session:string,config:Config,experiment:string,seedCount:number){
   return new Promise<Row[]>((resolve,reject)=>{
-    const ws=new WebSocket((location.protocol==='https:'?'wss:':'ws:')+'//'+location.host+'/api/sessions/'+session+'/research/benchmarks/stream');
+    const ws=new WebSocket(streamUrl('/sessions/'+session+'/research/benchmarks/stream'));
     ws.onopen=()=>ws.send(JSON.stringify({config,experiment,seedCount}));
     ws.onmessage=({data})=>{
       const {rows,error,...event}=JSON.parse(data);
@@ -212,7 +212,7 @@ export function ShardingLab({firstMission=false}:{firstMission?:boolean}={}){
   const run=state.run;
   useEffect(()=>{
     if(!run||!session)return;
-    const ws=new WebSocket((location.protocol==='https:'?'wss:':'ws:')+'//'+location.host+'/api/sessions/'+session+'/research/runs/'+run.id+'/stream');
+    const ws=new WebSocket(streamUrl('/sessions/'+session+'/research/runs/'+run.id+'/stream'));
     socket.current=ws;
     ws.onopen=()=>{if(socket.current!==ws)return;setReady(true);seek(research.frame?.tick??run.startTick);};
     ws.onmessage=({data})=>{
