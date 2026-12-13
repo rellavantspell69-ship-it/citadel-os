@@ -1,0 +1,270 @@
+:root{
+  --ink:#0c100f;--surface:#18211e;--screen:#0a1510;--screen-dark:#08110d;--screen-lit:#15241b;
+  --metal:#242d29;--metal-hi:#39443d;--metal-edge:#556257;--metal-shadow:#111714;
+  --edge:#46554b;--text:#e0e7dc;--muted:#abbaae;--scope-grid:#405e4d;--portal:#a5d473;
+  --cyan:#70c9b9;--warning:#e9bd6e;--error:#fa9687;--idle:#8caaa0;--bezel:#28342d;
+  --motion-press:110ms;--motion-signal:520ms;--motion-window:290ms;--motion-drive:460ms;
+  --hardware-stroke:#59685e;--module-accent:var(--cyan);
+}
+.app-shell[data-module="citadel-bank"],.app-shell[data-module="send-credits"],.app-shell[data-module="multiverse-ledger"]{--module-accent:var(--warning)}
+.app-shell[data-module="multiverse-nexus"],.app-shell[data-module="reality-scanner"]{--module-accent:#a8dc84}
+.app-shell[data-module="cryptography-lab"],.app-shell[data-module="intelligence"]{--module-accent:#c0abea}
+.app-shell[data-module="cable"],.app-shell[data-module="central-finite-curve"],.app-shell[data-module="consensus-council"]{--module-accent:#e2bd7d}
+
+/* Chassis, surface controls and inset glass. */
+.app-shell{
+  background:
+    linear-gradient(90deg,#46534b25 1px,transparent 1px) 0 0/34px 34px,
+    linear-gradient(#46534b21 1px,transparent 1px) 0 0/34px 34px,#101713;
+  min-width:0;
+}
+.app-top,.citadel-taskbar,.window-title{
+  background:linear-gradient(#303b34 0%,#242f28 54%,#202922 55%,#222b25 100%);
+  box-shadow:inset 0 1px #6d796c67,inset 0 -1px #0a100d;
+  border-color:#526358;
+}
+.citadel-taskbar{box-shadow:inset 0 1px #6d796c67,0 -4px 13px #03060470}
+.app-top .brand{color:#edf1e8}
+.app-top .citadel-mark,.citadel-mast .citadel-mark{filter:drop-shadow(0 0 5px #92cc6248)}
+.sidebar{
+  background:linear-gradient(90deg,#1c241f,#202923 90%,#171e19);
+  border-right:1px solid #4d5d51;padding-inline:12px;
+}
+.sidebar nav{gap:6px}
+.sidebar nav button{
+  border-radius:0;box-shadow:inset 0 1px #53645738,inset 0 -1px #121814;
+  background:#27332a;border-color:#34483b;font-size:12px;padding-inline:8px;white-space:normal;line-height:1.2;
+}
+.sidebar nav button:hover{background:#34443a}
+.sidebar nav button.active{
+  background:linear-gradient(90deg,#344834,#2b392d);
+  border-color:#789371;box-shadow:inset 3px 0 var(--module-accent),inset 0 -2px #18231a;color:#deefd1;
+}
+.sidebar nav button svg{color:#b2c6b1}
+.sidebar nav button.active svg{color:var(--module-accent)}
+.sidebar .hardware-vent{margin-left:auto;max-width:28px}
+.side-footer small{font:8px var(--mono);letter-spacing:.06em;color:#aebfb0}
+.app-main{width:100%;min-width:0;padding-block:22px 50px}
+.workspace-window{
+  border:1px solid #627164;background:var(--screen-dark);
+  outline:1px solid #080c0a;
+  box-shadow:inset 0 0 0 3px #34423a,inset 0 0 0 4px #19201b,0 9px 25px #04080577;
+}
+.workspace-window[hidden]{display:none}
+.window-title{
+  background:linear-gradient(#39463d,#2a342d 47%,#252f28 48%,#303a31);
+  border-bottom:1px solid #718074;min-height:42px;position:relative;
+}
+.window-identifier{display:flex;align-items:center;gap:10px;min-width:0;letter-spacing:.045em}
+.window-identifier span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.window-identifier i{width:7px;height:7px;background:var(--module-accent);border:1px solid #131b15;box-shadow:0 0 0 1px #6b7d6d;flex:none}
+.window-title>div{flex:none}
+.window-title .icon-btn{background:linear-gradient(#3c4d40,#28352b);border:1px solid #718274;color:#e1eae0;box-shadow:inset 0 1px #96a79560,inset 0 -2px #182219}
+.window-title .icon-btn:hover{background:#4c6050;color:white;border-color:#a4b59f}
+.window-content{padding:25px 25px 27px;isolation:isolate;min-width:0}
+.panel,.instrument{
+  border:1px solid var(--edge);border-radius:0;position:relative;
+  background:linear-gradient(180deg,#222e26 0,#1c2821 36px,#19241e 37px,#18221c 100%);
+  box-shadow:inset 0 1px #72837144,inset 0 -2px #0e1a13;
+}
+.panel::before,.instrument::before{
+  content:'';position:absolute;pointer-events:none;inset:3px auto auto 3px;width:6px;height:6px;
+  border-top:1px solid #788c795e;border-left:1px solid #788c795e;
+}
+.hardware-band{display:flex;align-items:center;justify-content:space-between;gap:10px;font:10px/1.4 var(--mono);letter-spacing:.12em;color:#bdcbbf}
+.hardware-vent{width:47px;height:10px;display:inline-block;flex:none;box-shadow:inset 1px 1px #05080588;
+  background:repeating-linear-gradient(90deg,#101a13 0 3px,#48594b 3px 4px,transparent 4px 6px)}
+.mount-screw{display:inline-block;width:10px;height:10px;border-radius:50%;border:1px solid #7f8b7e;
+  background:linear-gradient(145deg,#4e5e51 44%,#1a231c 46% 57%,#536355 59%)}
+.instrument-chip{background:#122018;border-color:#5c7963;color:#c9e1bd}
+.instrument-chip.is-offline{border-color:#9a7044;color:var(--warning)}
+.instrument-label,.page-head .pixel-tag,.pixel-tag{color:var(--module-accent)}
+.page-head h1,.citadel-screen-head h1{letter-spacing:.012em;color:#e8efe4}
+.citadel-screen-head,.page-head{border-bottom:1px solid #435548;padding-bottom:13px;margin-bottom:21px}
+.page-head p,.citadel-screen-head p{color:#b9c7ba}
+.btn,.tabs button{
+  border-radius:0;transition:background var(--motion-press),border-color var(--motion-press),box-shadow var(--motion-press),transform var(--motion-press);
+}
+.btn.primary{background:linear-gradient(#b5df84,#a6d477 60%,#9cc86c);color:#172112;border-color:#c5e6a2;box-shadow:inset 0 1px #e6f6cb,inset 0 -3px #739b51}
+.btn.primary:hover:not(:disabled){background:#c5e69c}
+.btn.secondary,.tabs button,.wallet-btn{
+  background:linear-gradient(#344339,#27342b);color:#e0eadf;border:1px solid #677a69;
+  box-shadow:inset 0 1px #8b9b8860,inset 0 -2px #121e17;border-radius:0
+}
+.btn.secondary:hover:not(:disabled),.tabs button:hover:not(:disabled){background:#3d5244;border-color:#98b09b;color:#fff}
+.btn:active:not(:disabled),.tabs button:active:not(:disabled){transform:translateY(1px);box-shadow:inset 0 2px 4px #0a100a65}
+.tabs button[aria-pressed=true]{background:#203727;border-color:#98b583;color:#d8edc4;box-shadow:inset 0 -2px var(--module-accent)}
+.icon-btn:focus-visible,.btn:focus-visible,summary:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #c1e99c;outline-offset:3px}
+.btn,button,select{touch-action:manipulation}
+.task-current{padding:7px 10px;border:1px solid #516252;background:#172119}
+
+/* Landing instrument illustration. Connection readout remains separate. */
+.citadel-landing{background:
+  radial-gradient(ellipse at 71% 42%,#233228 0,transparent 57%),
+  repeating-linear-gradient(90deg,transparent 0 49px,#4b655214 50px 51px),#101612}
+.citadel-mast{border-bottom:1px solid #5c6b5d}
+.citadel-hero{gap:clamp(16px,4vw,66px);min-height:clamp(590px,73vh,720px)}
+.citadel-hero h1{font-size:clamp(76px,9.4vw,151px);line-height:.74;text-shadow:3px 4px #27392a}
+.portal-housing{padding:14px 14px 10px;background:linear-gradient(155deg,#333f36,#253128 58%,#1b2820);
+  border:1px solid #66796a;box-shadow:inset 0 1px #8d9c8e80,inset 0 -2px #0e1511,0 22px 45px #02050462;min-width:0}
+.portal-housing .hardware-band{padding:0 2px 11px}
+.portal-glass{border:1px solid #536e59;background:radial-gradient(#203927,#09140d 67%);box-shadow:inset 0 0 0 4px #0a100c,inset 0 0 40px #030905aa;position:relative}
+.portal-glass::after,.cable-display::after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,#050a081b 4px 5px);z-index:0}
+.portal-footplate{display:flex;align-items:center;justify-content:space-between;padding-top:9px;font:9px var(--mono);letter-spacing:.11em;color:#aebfaf}
+.landing-modules{background:#202e25;border-color:#526957}
+.landing-modules button{border-color:#526957;box-shadow:inset 0 1px #778d7954,inset 0 -2px #132219}
+.landing-modules button:hover{background:#2b4030}
+.portal-orbits{animation-duration:52s}
+.portal-counter{animation-duration:38s}
+.core-housing{position:relative;background:#07150e;border:1px inset #526954;margin-bottom:13px}
+.core-housing .portal-instrument{opacity:.59}
+.intelligence-glyph{position:absolute;width:25%;top:50%;left:54%;transform:translate(-50%,-50%);color:#bfabea;filter:drop-shadow(0 0 5px #9b83d07a)}
+
+/* Bank registers and oscilloscope readouts. */
+.banking-rack{align-items:start;gap:17px}
+.banking-rack>.panel{border-left:1px solid #6a7b6b;background:linear-gradient(#323e34 0 34px,#202c23 34px,#19241d)}
+.banking-rack .hardware-band{margin:-4px -4px 14px;padding:2px 4px 9px;border-bottom:1px solid #596c5b}
+.tx-form form{gap:10px}
+.tx-form input:is([inputmode=decimal],#amount){font-family:var(--numbers)}
+.tx-form input,.amount-input,.destination-select,.transfer-review,.crypto-bench textarea,.nexus-controls select{
+  background:#0d1911;color:#e3ebe0;border-color:#5d7160;border-radius:0;box-shadow:inset 0 2px 4px #070e09;
+}
+.accounting-instrument dl{padding:0}
+.bank-meters>div:nth-child(-n+2){min-height:56px;background:#111e15;padding:8px;margin-bottom:6px;border:1px solid #53685a}
+.bank-meters dd{display:flex;gap:7px;align-items:center;justify-content:flex-end;min-width:0}
+.readout-unit{font:11px var(--mono);color:#c4d0be}
+.segmented-value{
+  display:inline-flex;align-items:center;width:min(var(--readout-width),100%);min-width:0;max-width:100%;
+  color:#b8e88d;vertical-align:middle;filter:drop-shadow(0 0 3px #97ce4c4c);flex:0 1 auto
+}
+.segmented-value svg{width:100%;max-height:25px;fill:currentColor}
+.segment-idle{opacity:.12}
+.tx-progress{display:flex;align-items:flex-start;gap:11px;border-radius:0}
+.signal-aperture{width:35px;height:35px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;color:var(--warning)}
+.signal-aperture.aperture-success{color:#b1e18d}.signal-aperture.aperture-failure{color:var(--error)}
+.aperture-track{opacity:.35;stroke-dasharray:2 3}
+.pending-iris{transform-origin:19px 19px;animation:iris-scan 2.6s linear infinite}
+.latch-mark{stroke-dasharray:23;animation:latch var(--motion-signal) ease-out both}
+@keyframes iris-scan{to{transform:rotate(360deg)}}@keyframes latch{from{stroke-dashoffset:23}to{stroke-dashoffset:0}}
+.chart-box{background:#0b1810;border:1px solid #526b56;box-shadow:inset 0 0 16px #040d07}
+.power-circle{border:1px solid #6d8171;box-shadow:0 0 0 5px #202b23,inset 0 0 0 2px #141f16}
+.power-circle>div{background:radial-gradient(#253b2a,#101c14);border:1px solid #657865}
+.power-circle strong{font-family:var(--numbers);color:#daeccc}
+.power-circle span{font:10px var(--mono);color:#b5c5b5}
+.player{min-width:0}.player>svg,.player>.pixel-sprite{width:26px;height:26px;flex:0 0 26px}
+.receipt-comparison>section,.data-grid>div,.story-records button,.hex-screen{border-radius:0}
+.table-wrap thead th{background:#293730;color:#d1e2d0}
+dialog,.dialog-inner,.dialog-title{border-radius:0;border-color:#6d816f}
+.dialog-title{background:linear-gradient(#3b493f,#263229);box-shadow:inset 0 1px #86968455}
+
+/* Signal surfaces: only the selected event timeline can mark activity. */
+.nexus-instrument,.cable-unit{
+  padding:8px;background:linear-gradient(145deg,#344239,#25332a);border:1px solid #6a7d6e;
+  box-shadow:inset 0 1px #81938560,inset 0 -2px #131c17;
+}
+.nexus-instrument>header{border:1px solid #596d61;background:#26372c;color:#d6e5d9;margin-bottom:7px}
+.nexus-instrument>header>span{color:#c2d3c4}
+.nexus-instrument>footer{padding-bottom:2px}
+.nexus-graph{
+  display:block;box-shadow:none;border:1px solid #66836e;background:var(--screen-dark);
+  min-width:0;max-width:100%;
+}
+.nexus-plate text{fill:#8baa97;font:10px var(--mono);letter-spacing:.12em}
+.scope-corners{fill:none;stroke:#80a38e;stroke-width:1;opacity:.72}
+.scope-ticks{fill:none;stroke:#759283;stroke-width:.65;stroke-dasharray:2 5;opacity:.55}
+.concept-link{fill:none;stroke:#a4a7bd;stroke-width:1;stroke-dasharray:2 5;opacity:.55}
+.graph-edge{stroke:#638574;stroke-width:1.4;fill:none}
+.graph-edge.live{stroke:#aedb87;stroke-width:2;filter:drop-shadow(0 0 2px #a7df794a)}
+.graph-node{color:#83afa0}
+.graph-node.received,.graph-node.selected{color:#c3e5ad}
+.graph-node.concept{color:#bcabe2}
+.graph-node.concept-active{color:#e6c586}
+.graph-node.offline{color:#ff9b90}
+.graph-node text,.hardhat-node text{fill:#bad7c3;font:600 13px var(--mono);letter-spacing:.035em;stroke:none}
+.graph-node.offline text{fill:#ffada4}
+.nexus-glyph :is(circle,ellipse,path){stroke:currentColor;fill:none;stroke-width:1.15;stroke-linecap:square}
+.nexus-glyph .glyph-boundary{stroke-width:1.45}
+.nexus-glyph .glyph-track{opacity:.45}
+.nexus-glyph .planet-mesh{opacity:.55}
+.nexus-glyph .glyph-lamp{fill:currentColor;stroke:none}
+.nexus-glyph .glyph-mark{stroke-width:1.6}
+.nexus-glyph .radar-sweep{opacity:.5;fill:currentColor;fill-opacity:.22;stroke-width:.6}
+.radar-active{transform-origin:0 0;animation:iris-scan 2.8s linear infinite}
+.node-reticle{fill:none;stroke:currentColor;opacity:0}
+.graph-node:is(:hover,:focus,.selected) .node-reticle{opacity:.73}
+.graph-node.offline .node-reticle{stroke-dasharray:2 4}
+.vote-mark{fill:none;stroke:#e3c281;stroke-width:1.9}
+.packet-dot path{fill:#d5f909;stroke:#effaa0;stroke-width:1}
+.packet-dot circle{fill:none;stroke:#e6f77d;stroke-width:.7;opacity:.52}
+.packet-dot{animation:trace-packet var(--motion-signal) linear both;pointer-events:none}
+@keyframes trace-packet{0%,82%{opacity:1}100%{opacity:0}}
+.block-wave{animation:none;opacity:1;stroke:#bbef87;stroke-width:1.2}
+.block-wave circle{fill:none;transform-box:fill-box;transform-origin:center;animation:scope-wave .58s ease-out both}
+.block-wave circle+circle{opacity:.4;stroke-dasharray:5 4}
+@keyframes scope-wave{from{transform:scale(.63);opacity:.75}to{transform:scale(1.02);opacity:.55}}
+.branch-vectors path{stroke:#f2c67d;stroke-dasharray:2 4}
+.branch-vectors text{fill:#fad18e;font:600 10px var(--mono)}
+.branch-vectors{animation:proposal-lock .65s ease-out both}
+.failure-rift{stroke:#fa9687;stroke-width:1.2;fill:none;stroke-dasharray:3 5;pointer-events:none;animation:signal-fracture var(--motion-signal) both}
+.scope-legend{margin-inline-start:auto;font-size:10px;color:#b7c6b8}
+@keyframes proposal-lock{from{opacity:.28}to{opacity:1}}
+@keyframes signal-fracture{0%{opacity:0}35%{opacity:1}100%{opacity:.49}}
+.hardhat-track{min-width:0;background:var(--screen);border:1px solid #597063;padding:15px}
+.hardhat-diagram{width:100%;max-height:265px;background:#0b1a13;margin-block:12px}
+.hardhat-node{color:#8db7ab}.hardhat-node.active{color:#c1e6a0}
+.hardhat-reverted{fill:none;stroke:var(--error);stroke-width:3}
+.nexus-node-buttons{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.nexus-node-buttons button{border:1px solid #63796a;background:#273b2e;color:#d1e0d2;padding:4px 7px;font:11px var(--mono)}
+.nexus-node-buttons button[aria-pressed=true]{color:#e0f2cb;border-color:var(--module-accent);box-shadow:inset 0 -2px var(--module-accent)}
+.event-readout{background:#111e17;border-color:var(--cyan)}.event-failure{border-color:var(--error)}
+.nexus-journal .citadel-screen-head{padding-bottom:9px}
+.cable-display{position:relative;border-color:#70897b;background:radial-gradient(#172d21,#07150d)}
+.cable-display>*{position:relative;z-index:1}
+
+/* Keep decorative motion inside the drawable surface so it cannot overflow a viewport. */
+.portal-travel{animation:window-lock var(--motion-window) ease-out both}
+.portal-travel::after{
+  inset:0;z-index:3;transform:none;background:linear-gradient(110deg,transparent 15%,color-mix(in srgb,var(--module-accent) 30%,transparent) 44%,transparent 48%),
+    repeating-linear-gradient(0deg,transparent 0 5px,#adf9a010 5px 6px);
+  background-size:240% 100%,100% 100%;animation:optical-wipe var(--motion-drive) ease-out both;
+}
+.app-shell[data-module="multiverse-nexus"] .portal-travel::after,.app-shell[data-module="central-finite-curve"] .portal-travel::after{
+  background:repeating-radial-gradient(ellipse at 50% 35%,transparent 0 15px,color-mix(in srgb,var(--module-accent) 31%,transparent) 16px 17px,transparent 18px 31px);
+  animation:radial-wipe var(--motion-drive) ease-out both;
+}
+@keyframes window-lock{from{opacity:.55;filter:brightness(1.21)}to{opacity:1;filter:none}}
+@keyframes optical-wipe{from{background-position:100% 0,0 0;opacity:.67}to{background-position:0 0,0 0;opacity:0}}
+@keyframes radial-wipe{from{clip-path:ellipse(6% 8% at 50% 35%);opacity:.7}to{clip-path:ellipse(76% 80% at 50% 35%);opacity:0}}
+
+@media(max-width:900px){
+  .citadel-hero{gap:20px}.window-content{padding:16px}
+  .sidebar nav button{white-space:normal}
+}
+@media(max-width:700px){
+  .citadel-hero{min-height:auto}
+  .portal-housing{padding:9px;margin-bottom:14px}
+  .nexus-node-buttons button{min-height:40px;padding-inline:9px}
+}
+@media(max-width:620px){
+  .app-shell{grid-template-columns:minmax(0,1fr)}
+  .app-main{padding:10px 9px 25px;max-width:100%}
+  .window-content{padding:12px 11px 15px}
+  .window-title .icon-btn{width:28px;height:30px}
+  .citadel-hero h1{font-size:clamp(65px,14vw,100px)}
+  .citadel-mast .brand small{display:none}
+  .sidebar .hardware-vent{display:none}
+  .nexus-graph{min-height:0}
+  .nexus-instrument>header{padding:8px 6px}
+  .citadel-screen-head,.page-head{padding-bottom:10px;margin-bottom:14px;gap:7px}
+  .banking-rack{gap:8px}
+}
+@media(max-width:390px){
+  .dex-grid,.badge-grid{grid-template-columns:minmax(0,1fr)}
+  .nexus-node-buttons{gap:4px}
+}
+@media(prefers-reduced-motion:reduce){
+  .portal-travel::after,.packet-dot{display:none}
+  .radar-active,.pending-iris{animation:none}
+}
+html[data-citadel-motion=reduced] .portal-travel::after,html[data-citadel-motion=reduced] .packet-dot{display:none}
+html[data-citadel-motion=reduced] :is(.radar-active,.pending-iris){animation:none}

@@ -1,0 +1,10 @@
+.git
+.openai
+.vercel
+node_modules
+dist
+.local-runtime
+**/.venv
+**/__pycache__
+**/.pytest_cache
+.env*

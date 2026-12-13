@@ -1,0 +1,20 @@
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import { MotionConfig } from 'framer-motion';
+import '@fontsource/vt323/latin-400.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '@fontsource/ibm-plex-mono/latin-600.css';
+import '@fontsource/space-mono/latin-400.css';
+import '@fontsource/space-grotesk/latin-400.css';
+import '@fontsource/space-grotesk/latin-500.css';
+import '@fontsource/space-grotesk/latin-700.css';
+import './styles.css';
+import './citadel.css';
+import './instrumentation.css';
+import './garage.css';
+import './command-terminal.css';
+import './nexus/observatory.css';
+import App from './App';
+import { BackendProvider } from './backend';
+
+createRoot(document.getElementById('root')!).render(<StrictMode><MotionConfig reducedMotion="user"><BackendProvider><App/></BackendProvider></MotionConfig></StrictMode>);

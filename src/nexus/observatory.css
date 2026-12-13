@@ -1,0 +1,98 @@
+/* Stage 1 hardware surround and the two detector surfaces. */
+.nexus-module .nexus-observatory{
+  --phosphor:#baf98c;
+  --signal-amber:#ffcd8d;
+  --signal-red:#ff9d92;
+  min-width:0;padding:9px;
+  border:1px solid #c7b496;
+  background:repeating-linear-gradient(0deg,#ffeecc13 0 1px,transparent 1px 4px),linear-gradient(145deg,#ab9e88,#c7b697 60%,#8e7d6a);
+  box-shadow:inset 0 1px #f7e8c8,inset 0 -3px #655951,0 5px #11192a;
+}
+.garage-shell .nexus-observatory>header,.nexus-observatory>header{
+  margin-bottom:5px;
+  background:linear-gradient(#e2d3b5,#beb098);border-color:#786b5a;color:#2f2a29;
+  box-shadow:inset 0 1px #ffebc5;
+}
+.garage-shell .nexus-observatory>header>span,.nexus-observatory>header>span{color:#3d352b}
+.scope-controls,.nexus-mode,.scope-camera{
+  display:flex;align-items:center;gap:5px;flex-wrap:wrap;
+}
+.scope-controls{margin-bottom:5px;justify-content:space-between}
+.scope-controls .btn,.scope-camera .btn{
+  padding:4px 8px;min-height:34px;font-size:10px;color:#e9eee8;
+  border-color:#697682;background:linear-gradient(#3d4656,#273143);
+  box-shadow:inset 0 -2px #111928;
+}
+.nexus-mode .btn[aria-pressed=true]{border-color:#dcf2bd;color:#e3f5d6;box-shadow:inset 0 -3px #72984e}
+.scope-glass{
+  position:relative;
+  border:4px ridge #625854;border-radius:10px 10px 8px 8px;
+  background:#0b1a28;overflow:hidden;min-height:30px;
+}
+.scope-glass::after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+  background:repeating-linear-gradient(0deg,#14223728 0 1px,transparent 1px 4px);
+}
+.nexus-canvas{position:relative;height:clamp(310px,36vw,545px);touch-action:none}
+.nexus-plate-stage{width:100%;max-width:100%;border:0!important;box-shadow:none}
+.scope-signal,.scope-annotations{
+  position:absolute;z-index:2;pointer-events:none;font:600 10px/1.3 var(--mono);
+}
+.scope-signal{left:9px;top:8px;background:#0d1c2a;color:#d3e6ee;border:1px solid #517886;padding:4px 7px;display:flex;align-items:center;gap:6px}
+.scope-signal i{display:block;width:7px;height:7px;border-radius:50%;background:#9dbcc5}
+.scope-signal[data-state=pending] i{background:var(--signal-amber)}
+.scope-signal[data-state=valid] i{background:var(--phosphor)}
+.scope-signal[data-state=failed] i{background:var(--signal-red)}
+.scope-annotations{left:10px;right:10px;bottom:8px;color:#b9d4d7;letter-spacing:.11em;display:flex;justify-content:space-between;gap:6px;font-size:9px}
+.scope-loading{margin:0;min-height:250px;display:grid;place-content:center;color:#d1e6df;padding:15px}
+.scope-fallback{background:#322a42;color:#ffefc7;border:1px solid #7e6b69;padding:8px;margin:5px 0;font-size:12px}
+.nexus-observatory .scope-camera{
+  padding:6px;margin-top:8px;background:#262d3d;border:1px solid #737683;
+}
+.scope-camera .icon-btn{width:35px;height:34px;background:#182535;border:1px solid #68798d;color:#e4eee8}
+.nexus-observatory .nexus-telemetry{margin:5px 0}
+.nexus-observatory .nexus-node-buttons{padding:5px;margin-top:5px;background:#252f3e;border:1px solid #616c7a}
+.nexus-observatory .nexus-node-buttons button{background:#182534;border:1px solid #72808b;color:#f0efe3}
+.nexus-observatory .nexus-node-buttons button[aria-pressed=true]{color:var(--phosphor);border-color:#b3d095}
+.nexus-observatory :is(.scope-controls button, .scope-camera button,.nexus-node-buttons button):focus-visible{outline:2px solid #0d5271;outline-offset:2px;box-shadow:0 0 0 3px #cce9f3}
+.nexus-observatory:fullscreen,.nexus-observatory.scope-expanded{
+  overflow:auto;color:#e8eadf;--mono:'IBM Plex Mono',monospace;
+  background:#1a2636;padding:12px;
+}
+.nexus-observatory.scope-expanded{position:fixed;inset:0;z-index:50}
+.nexus-observatory:fullscreen .nexus-canvas,.nexus-observatory.scope-expanded .nexus-canvas{height:clamp(275px,65vh,920px)}
+.nexus-observatory:fullscreen .nexus-plate-stage,.nexus-observatory.scope-expanded .nexus-plate-stage{max-height:65vh}
+.nexus-observatory .edge-proposal,.nexus-observatory .edge-concept{stroke:#afa0d8;stroke-dasharray:4 6}
+.nexus-observatory .edge-received{stroke:#beee8d;stroke-width:1.8}
+.nexus-observatory .edge-offline{stroke:#db8f89;stroke-dasharray:3 8}
+.nexus-observatory .graph-node.state-offline{color:#ff9d92}
+.nexus-observatory .graph-node.state-offline text{fill:#ffd0c6}
+.nexus-observatory .graph-node.state-failed{color:#ff9d92}
+.nexus-observatory .graph-node.node-gateway,.nexus-observatory .graph-node.state-valid{color:#b7f289}
+.nexus-observatory .graph-node.state-pending{color:#ffcc83}
+.nexus-observatory :is(.node-mempool,.node-consensus,.node-block).state-idle{color:#c4a9ff}
+.nexus-observatory .node-block .block-label{font-size:9px;letter-spacing:0}
+.nexus-observatory .failure-wave{stroke:#ff9d92}
+.nexus-plate-stage .nexus-plate text{transform:translateY(15px)}
+.nexus-inspector dl{margin:10px 0;display:grid;gap:4px}
+.nexus-inspector dl>div{padding:5px 0;border-top:1px solid #596d7c}
+.nexus-inspector dt{font:10px var(--mono);color:#bdcad9}
+.nexus-inspector dd{margin:4px 0 0;font:12px/1.3 var(--mono);overflow-wrap:anywhere}
+.nexus-inspector summary{padding:4px 0}
+.nexus-inspector :is(ul,ol){list-style:inside;margin:3px 0 6px;padding:0;font-size:12px;overflow-wrap:anywhere}
+@media(max-width:620px){
+  .nexus-canvas{height:clamp(240px,72vw,340px)}
+  .scope-controls .btn,.scope-camera .btn,.scope-camera .icon-btn{min-height:41px}
+  .scope-annotations{font-size:7px}
+  .scope-signal{font-size:8px}
+  .nexus-observatory .scope-camera{padding:4px}
+}
+.garage-shell .workspace-window:has(.scope-expanded){transform:none;overflow:visible;z-index:9}
+.garage-shell .window-content:has(.scope-expanded){isolation:auto}
+body:has(.scope-expanded){overflow:hidden}
+.nexus-observatory .nexus-telemetry>div{gap:5px}
+.nexus-observatory .nexus-telemetry dd{white-space:nowrap}
+@media(max-width:620px){
+  .nexus-observatory .nexus-telemetry>div{display:grid;align-content:space-between;justify-content:stretch}
+  .nexus-observatory .nexus-telemetry dd{text-align:left}
+}

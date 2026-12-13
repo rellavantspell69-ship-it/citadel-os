@@ -1,0 +1,340 @@
+/* Garage chassis and phosphor glass. The metal palette never doubles as a diagnostic. */
+.garage-shell,.citadel-landing{
+  --chassis:#c5b89c;
+  --chassis-light:#eee3c8;
+  --chassis-dark:#827663;
+  --chassis-ink:#2d2929;
+  --gasket:#0c1220;
+  --screen-dark:#101829;
+  --screen:#151e31;
+  --screen-lit:#202c45;
+  --edge:#57647d;
+  --hardware-stroke:#71829e;
+  --scope-grid:#556b85;
+  --muted:#bdc9dd;
+  --paper:#f2ede4;
+  --text:#eef2f9;
+  --portal:var(--garage-accent,#ffc77e);
+  --teal:#9bdacb;
+  --warning:#ffd187;
+  --error:#ffab9a;
+}
+.garage-shell{
+  --module-accent:var(--garage-accent);
+  --sidebar:0px;
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:auto auto 1fr;
+  background:
+    repeating-linear-gradient(100deg,#1e284422 0 1px,transparent 1px 4px),
+    radial-gradient(ellipse at 50% 12%,#3a455c,#121824 76%);
+}
+.garage-shell :where(a,button,input,select,summary,textarea,[tabindex]):focus-visible{
+  outline:2px solid #89edff;
+  outline-offset:3px;
+}
+.garage-skip{position:fixed;left:12px;top:8px;z-index:12;transform:translateY(-160%);padding:12px;background:#101829;color:#fff}
+.garage-skip:focus{transform:none}
+.garage-shell .app-top{
+  grid-row:1;
+  min-height:64px;
+  padding:0 max(14px,calc((100vw - 1544px)/2));
+  background:linear-gradient(#e9ddc0,#b9ab8e);
+  border-bottom:2px solid #726754;
+  box-shadow:inset 0 2px #fff2d3,0 4px 0 #100e13;
+}
+.garage-shell .app-top .brand{color:#211e23;text-shadow:none}
+.garage-shell .app-top .brand small,.garage-shell .app-top .citadel-mark{color:#50402f;filter:none}
+.garage-edition{color:#443923;font:600 10px var(--mono);letter-spacing:.13em;border-left:1px solid #8d7f68;padding-left:13px}
+.garage-shell .top-actions .network{background:#1c2931;color:#c0f5d8;border-color:#534b40}
+.garage-shell .top-actions .network.wait{background:#2c2330;color:#ffe2a8}
+.garage-shell .top-actions .icon-btn{background:#2a2e3b;color:#f8e7d1;border:1px solid #595464}
+.garage-shell .app-main{grid-column:1;grid-row:3;width:min(100%,1560px);padding:16px 22px 30px}
+.garage-launcher{
+  grid-row:2;
+  width:min(calc(100% - 44px),1516px);
+  margin:13px auto 0;
+  display:grid;
+  grid-template-columns:114px minmax(0,1fr) minmax(94px,.18fr);
+  align-items:stretch;
+  gap:8px;
+  padding:8px;
+  color:var(--chassis-ink);
+  border:1px solid #f0e2c0;
+  border-bottom-color:#756953;
+  background:linear-gradient(#b2a486,#d0c2a6 46%,#a79981);
+  box-shadow:0 5px #10121a,inset 0 0 0 2px #5b514147;
+}
+.launcher-plate{display:grid;justify-items:center;align-content:center;gap:5px;font:600 9px var(--mono);letter-spacing:.11em}
+.launcher-plate .hardware-vent {width:60px}
+.hardware-key{
+  min-width:0;min-height:52px;position:relative;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  padding:8px 9px 10px;
+  border:1px solid #5e6480;
+  background:linear-gradient(#34364b,#25283c 55%,#1a2032);
+  box-shadow:inset 0 2px #74769075,inset 0 -4px #080d19,0 1px 2px #252012;
+  color:#f4eef1;text-align:left;font:600 11px/1.22 var(--mono);
+  transition:transform var(--motion-press),background var(--motion-press);
+}
+.hardware-key svg{flex:none;color:var(--garage-accent,#ffc77e)}
+.hardware-key:hover{background:linear-gradient(#4a4d66,#32374f)}
+.hardware-key:active{transform:translateY(2px)}
+.hardware-key[aria-current=page]{border-color:#fff0cb;box-shadow:inset 0 2px #74769075,inset 0 -4px var(--garage-accent),0 1px 2px #252012}
+.hardware-key:focus-visible{outline:3px solid #0e4563;outline-offset:2px}
+.launcher-keys{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.launcher-eject{background:linear-gradient(#7f402d,#592b24);color:#fff1de;border-color:#49241b;--garage-accent:#ffc793}
+.launcher-eject:hover{background:#8d4936}
+.app-launcher{gap:9px}
+.app-launcher .hardware-key{justify-content:flex-start}
+.garage-shell .citadel-taskbar{background:linear-gradient(#292d40,#191e2f);border-color:#6e7c97;box-shadow:inset 0 2px #8595ae53,0 -4px #121525}
+.garage-shell .task-current{background:#151c2e;border-color:#626e89;color:#e7decb}
+.garage-shell .citadel-taskbar>span{color:#ead5ae}
+.garage-shell .workspace-window{
+  --module-accent:var(--garage-accent);
+  background:linear-gradient(110deg,#414b62,#252f46 63%,#222b41);
+  border:1px solid #818da6;
+  outline:1px solid #141722;
+  padding:0 8px 8px;
+  box-shadow:inset 0 0 0 3px #151c2c,0 12px 32px #0409168a;
+}
+.garage-shell .window-title{
+  margin-inline:-8px;
+  color:#2a241e;
+  background:linear-gradient(#e2d5b9,#bbae91);
+  border-bottom:2px solid #71654f;
+  box-shadow:inset 0 1px #fff3d2;
+}
+.garage-shell .window-identifier i{background:#7c5139;border:1px solid #473727;box-shadow:0 0 0 1px #eee2c4}
+.garage-shell .window-title .icon-btn{background:linear-gradient(#4b4960,#292a3d);color:#fff0dd;border-color:#343242}
+.garage-shell .window-title .icon-btn:hover{background:#66536c}
+.garage-shell .window-content{
+  min-height:395px;
+  padding:clamp(16px,2.4vw,36px);
+  background:radial-gradient(ellipse at 86% 0,color-mix(in srgb,var(--garage-accent) 12%,#121a2d),transparent 54%),#141c2e;
+  border:2px solid #0d1220;
+  box-shadow:inset 0 1px 0 #53678b,inset 0 0 32px #090d18aa;
+}
+.garage-shell :is(.page-head,.citadel-screen-head){border-color:#636c84}
+.garage-shell :is(.page-head,.citadel-screen-head) h1{color:#f9f0dc;font-size:clamp(39px,4.6vw,72px);line-height:.89}
+.garage-shell :is(.page-head,.citadel-screen-head) p{color:#ced7e7}
+.module-etching{
+  pointer-events:none;
+  float:right;
+  width:clamp(105px,18%,230px);
+  margin:-4px 1.4% 8px 16px;
+  color:var(--garage-accent);
+}
+.module-etching + :is(.page-head,.citadel-screen-head,.send-heading){min-height:clamp(100px,13vw,164px)}
+.module-etching ~ :is(.split,.dex-grid,.badge-grid,.panel,.notice,.tabs,.instrument){clear:both}
+.garage-diagram{display:block;width:100%;stroke:currentColor;stroke-width:1.25;stroke-linecap:square;overflow:visible}
+.diagram-frame{opacity:.48;stroke-dasharray:5 3}
+.diagram-trace{filter:drop-shadow(0 0 4px currentColor)}
+.garage-shell :is(.panel,.instrument){background:#202b43;border-color:#62728c;box-shadow:inset 0 1px #9aaed042,inset 0 -2px #0c1325}
+.garage-shell :is(.panel,.instrument)::before{border-color:#abbfdb79}
+.garage-shell .btn.primary,.citadel-landing .btn.primary{
+  background:linear-gradient(#ffe2ac,#efaf69);
+  color:#281c22;border-color:#ffe5b7;
+  box-shadow:inset 0 1px #ffefce,inset 0 -3px #ad6a3b;
+}
+.garage-shell .btn.primary:hover:not(:disabled),.citadel-landing .btn.primary:hover:not(:disabled){background:#ffe2aa;color:#281c22}
+.garage-shell :is(.btn.secondary,.tabs button,.wallet-btn),.citadel-landing .btn.secondary{
+  background:linear-gradient(#36425e,#232e47);color:#f3efea;border-color:#7586a5;
+  box-shadow:inset 0 1px #9eaecc5c,inset 0 -2px #151c30;
+}
+.garage-shell :is(.btn.secondary,.tabs button,.wallet-btn):hover:not(:disabled){background:#445675;border-color:#adbed7}
+.garage-shell .tabs button[aria-pressed=true]{color:#feefd2;background:#403744;box-shadow:inset 0 -3px var(--garage-accent)}
+.garage-shell .text-btn{color:var(--garage-accent)}
+.garage-shell :is(.tx-form input,.amount-input,.destination-select,.crypto-bench textarea,.nexus-controls select,.cable-display select,.intelligence-core+section select){
+  background:#121b30;color:#f1f0ec;border-color:#7389a6;
+}
+.garage-shell .hardware-band,.garage-shell .instrument-buttons{color:#d0dcf0}
+.garage-shell .hardware-vent{background:repeating-linear-gradient(90deg,#101828 0 3px,#6a7282 3px 4px,transparent 4px 6px)}
+.garage-shell .mount-screw{border-color:#655749;background:linear-gradient(145deg,#dad1bd 42%,#474245 45% 57%,#a49b89 60%)}
+.garage-shell .instrument-chip{background:#18273e;border-color:#6782a1;color:#d1eee8}
+.garage-shell .instrument-chip.is-offline{color:#ffe1ad}
+
+.command-actions{display:flex;flex-wrap:wrap;gap:8px}
+.command-lamp{width:9px;height:9px;background:#e9ab6c;border-radius:50%;flex:none}
+
+/* Oversized blue observatory. Every luminous event marker is driven by Nexus data. */
+.garage-shell[data-module=multiverse-nexus] .window-content{padding:clamp(12px,1.6vw,24px);background:#11192e}
+.garage-shell .nexus-layout{grid-template-columns:minmax(0,1fr) minmax(215px,252px);gap:13px}
+.garage-shell .nexus-instrument{background:#403f56;border-color:#9b9bb1;box-shadow:inset 0 2px #bdc4d15c,0 4px #0b0e1b;padding:9px;min-width:0}
+.garage-shell .nexus-instrument>header{background:#252d47;color:#d8ebff;border-color:#7d8aa3}
+.garage-shell .nexus-instrument>header>span{color:#bfe3f4}
+.garage-shell .nexus-graph{background:#09132a;border-color:#6d9bc0}
+.garage-shell .nexus-plate text{fill:#b0cbe0}
+.garage-shell :is(.scope-corners,.scope-ticks){stroke:#9ec9e7}
+.orbital-guides{stroke:#72a9d6;stroke-width:.8;opacity:.43;stroke-dasharray:5 6 1 6}
+.garage-shell .graph-edge{stroke:#7194b3}
+.garage-shell .graph-edge.live{stroke:#86e8ff;filter:drop-shadow(0 0 3px #69d9ed)}
+.garage-shell .graph-node{color:#8ccdf4}
+.garage-shell .graph-node.concept{color:#c7b0ff}
+.garage-shell .graph-node.concept-active{color:#f9d18b}
+.garage-shell .graph-node.received,.garage-shell .graph-node.selected{color:#a1ffff}
+.garage-shell .graph-node.offline{color:#ff9d9c}
+.garage-shell .graph-node text{fill:#d2e9ff}
+.garage-shell .graph-node.offline text{fill:#ffaaa5}
+.garage-shell .packet-dot path{fill:#ffd699;stroke:#fff1cf}
+.garage-shell .packet-dot circle{stroke:#ffd699}
+.nexus-telemetry{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:6px 0;color:#c9d9ed}
+.nexus-telemetry div{padding:6px 8px;background:#141f36;border:1px solid #707f9b}
+.nexus-telemetry dt{font:11px/1.25 var(--mono)}
+.nexus-telemetry dd{margin:1px 0 0;font:clamp(17px,2vw,26px)/1 var(--pixel);color:#a4e4f9}
+.garage-shell .nexus-controls .instrument:nth-child(2){border-left:3px solid #87cce4;background:#1b2c43}
+.garage-shell .nexus-journal{margin-top:14px}
+.garage-shell .nexus-node-buttons button{background:#1b273d;border-color:#7c8ca8;color:#e3edff}
+.garage-shell .nexus-node-buttons button[aria-pressed=true]{border-color:#a4e4f9;color:#a4e4f9}
+
+/* Module-specific instrument constructions. */
+.garage-shell[data-module=citadel-bank] .banking-rack{grid-template-columns:.8fr 1.2fr;gap:14px}
+.garage-shell[data-module=citadel-bank] .accounting-instrument{background:linear-gradient(125deg,#514944,#292e3b);border:5px ridge #9e8c6e;box-shadow:inset 0 0 0 1px #cfb285}
+.garage-shell[data-module=citadel-bank] .bank-meters{background:#151f2b;border:3px inset #677181;padding:8px 12px}
+.garage-shell[data-module=send-credits] .tx-form{border-top:4px solid #d79283;background:#372c3d}
+.garage-shell[data-module=send-credits] .accounting-instrument{background:#1d233c;border-left:4px solid #ae83b5}
+.garage-shell[data-module=intelligence] .citadel-two{grid-template-columns:.85fr 1.15fr}
+.garage-shell .intelligence-core{border:6px ridge #85719c;background:#2c263c}
+.garage-shell .core-housing{color:#e4c0ff;background:radial-gradient(#432d5a,#170f2a);border:1px solid #9d80c5}
+.core-housing .garage-diagram{height:190px}
+.garage-shell .crypto-bench{background:repeating-linear-gradient(90deg,#5d827325 0 1px,transparent 1px 20px),#203039;border-top:5px solid #759985}
+.garage-shell .crypto-bench .hex-screen{background:#101d27;border-color:#7d9a9c}
+.garage-shell .cable-unit{grid-template-columns:minmax(180px,.35fr) minmax(0,1fr);background:linear-gradient(135deg,#ab745e,#634955 50%,#483744);border:8px ridge #9b7366;padding:12px}
+.garage-shell .cable-unit aside{background:#473c45;border:1px solid #aa827b;padding:8px;align-content:start}
+.cable-unit .garage-diagram{height:80px;color:#ffbfa2;grid-column:1/-1}
+.garage-shell .cable-unit aside button{background:#292c41;border-color:#847b96;color:#f5e8e4}
+.garage-shell .cable-unit aside button[aria-pressed=true]{background:#642f33;border-color:#f7af94;color:#fff5e5}
+.garage-shell .cable-display{background:#181b2c;border:8px solid #282737;border-radius:clamp(13px,3vw,48px);box-shadow:0 0 0 1px #b9998f,inset 0 0 18px #080b17}
+.garage-shell .cable-picture{background:radial-gradient(#304254,#161d35);border-color:#827a94}
+.garage-shell .research-visual{background:radial-gradient(#45305c,#190f2c);border:5px ridge #8e759c;color:#ceb4ff;display:grid;place-items:center}
+.garage-shell .research-visual .garage-diagram{max-width:420px}
+.garage-shell[data-module=consensus-council] .research-visual{border-radius:36% 36% 9% 9%;min-height:250px}
+.garage-shell .curve-instrument{grid-template-columns:1.28fr .72fr}
+.garage-shell .curve-instrument .research-visual{color:#ffdb80;border-color:#aa905d;background:radial-gradient(ellipse,#5c4226,#241a25 70%)}
+.garage-shell[data-module=academy] .story-overview{border-left:4px solid #91bdff;padding-left:13px;background:#20304f}
+.garage-shell[data-module=academy] :is(.story-next,.story-card,.story-chapter){border-left:4px solid #6288bb}
+.garage-shell[data-module=archive] .creature{border-radius:9px 9px 2px 2px;background:linear-gradient(#64515a,#302b40);border:4px ridge #91737a}
+.garage-shell[data-module=archive] .specimen{background:repeating-linear-gradient(90deg,#243246 0 5px,#1a243a 5px 8px);border-color:#a296ad}
+.garage-shell[data-module=archive] .specimen small{background:#272336;color:#f6d2b9}
+.garage-shell[data-module=reality-scanner] .panel:first-of-type{border:3px double #76bfb2;background:#183137}
+.garage-shell[data-module=reality-scanner] .explorer-blocks details{border-left:3px solid #7abdaf}
+.garage-shell[data-module=multiverse-ledger] .table-wrap{background:#172c30;border:5px inset #657d76}
+.garage-shell[data-module=multiverse-ledger] tbody tr:nth-child(odd){background:#223d3e}
+.garage-shell[data-module=peer-records] .table-wrap{border-left:5px solid #8aa8c9;background:#1a2b4a}
+.garage-shell[data-module=peer-records] tbody tr.you{background:#473d43}
+.garage-shell[data-module=research-reserve] .reward{width:min(100%,880px);max-width:none;border:7px ridge #899274;background:linear-gradient(110deg,#38443e,#222f3b)}
+.garage-shell[data-module=research-reserve] .data-grid{background:#17252c}
+.garage-shell[data-module=milestones] .badge-grid{padding:10px;border:4px ridge #937c66;background:#2a2336}
+.garage-shell[data-module=milestones] .badge-card{background:#392f40;border-style:double;border-width:3px}
+.garage-shell[data-module=milestones] .badge-medal{background:#241e30;border-color:#a38265;clip-path:polygon(25% 0,75% 0,100% 27%,100% 73%,75% 100%,25% 100%,0 73%,0 27%)}
+.garage-shell[data-module=lab-progress] .split{grid-template-columns:1.2fr .8fr}
+.garage-shell[data-module=lab-progress] .power{background:repeating-linear-gradient(#9c92dd20 0 1px,transparent 1px 20px),#282441;border-top:4px solid #9991d3}
+.garage-shell[data-module=lab-progress] .meter>span{background:var(--garage-accent)}
+.garage-shell[data-module=settings] .settings-card{background:linear-gradient(#514b4d,#292c3d);border:4px ridge #9c927c}
+.garage-shell[data-module=settings] .settings-card label{background:#171c2c;border:1px solid #746d7b;padding:8px;margin-block:5px}
+.garage-shell[data-module=settings] .settings-card input{accent-color:#ffc581}
+.garage-shell .hardhat-track{background:#212b45;border-color:#8a9eb9}
+.garage-shell :is(.telemetry-current,.worker-monitor,.branch-readout){background:#151d34;border-color:#60758f}
+.garage-shell .telemetry-current.success{border-color:#8ec6a9}
+.garage-shell .telemetry-current.failure{border-color:#d08c92}
+.garage-shell .notice{border-color:#7c97bc;background:#253755;color:#f5efec}
+.garage-shell .notice.warning{border-color:#ad825c;background:#49353b}
+
+/* Landing retains the portal artwork as its own visual identity. */
+.citadel-landing{background:radial-gradient(ellipse at 75% 35%,#344460,#101726 72%)}
+.citadel-landing .citadel-mast{border-color:#7588a0}
+.citadel-landing .citadel-hero h1{color:#fff1d6;text-shadow:3px 4px #524754}
+.citadel-landing .citadel-hero h1 span{color:#ffc77e}
+.citadel-landing .portal-housing{background:linear-gradient(#c5b694,#756959);border-color:#f0dfbc}
+.citadel-landing .portal-housing :is(.hardware-band,.portal-footplate){color:#191824}
+.citadel-landing .landing-modules{background:#26354a;border-color:#6c819d}
+.citadel-landing .landing-modules button:hover{background:#3b4a60}
+
+@media(max-width:1050px){
+  .garage-launcher{grid-template-columns:minmax(0,1fr) 115px}
+  .launcher-plate{display:none}
+}
+@media(max-width:850px){
+  .garage-shell .nexus-layout{grid-template-columns:minmax(0,1fr)}
+  .garage-shell .nexus-graph{min-height:0}
+  .garage-launcher{width:calc(100% - 28px)}
+  .garage-shell .app-main{padding-inline:14px}
+}
+@media(max-width:700px){
+  .garage-edition{display:none}
+  .launcher-keys{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .garage-launcher{grid-template-columns:minmax(0,1fr) 78px;margin-top:8px}
+  .launcher-eject{flex-direction:column;text-align:center}
+  .garage-shell .cable-unit{grid-template-columns:minmax(0,1fr)}
+  .cable-unit .garage-diagram{height:53px}
+  .garage-shell[data-module=intelligence] .citadel-two,.garage-shell[data-module=lab-progress] .split,
+  .garage-shell[data-module=citadel-bank] .banking-rack,.garage-shell .curve-instrument{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:620px){
+  .garage-shell .app-top{min-height:86px;padding-inline:10px}
+  .garage-launcher{width:calc(100% - 18px);padding:5px;gap:5px}
+  .hardware-key{font-size:10px;min-height:44px;gap:4px;padding:4px;overflow-wrap:anywhere}
+  .hardware-key svg{width:15px}
+  .launcher-keys{gap:4px}
+  .garage-shell .app-main{padding:10px 8px 18px}
+  .garage-shell .window-content{padding:12px}
+  .garage-shell .window-title .icon-btn{width:30px;height:35px}
+  .module-etching{width:88px;margin-right:0;margin-left:6px}
+  .module-etching + :is(.page-head,.citadel-screen-head,.send-heading){min-height:95px}
+  .garage-shell .nexus-node-buttons button{min-height:40px}
+  .garage-shell .nexus-telemetry dt{font-size:9px}
+  .nexus-telemetry div{padding-inline:4px}
+  .garage-shell .citadel-taskbar>span{font-size:8px}
+}
+@media(max-width:360px){
+  .launcher-keys{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.key-short{display:none}
+.garage-shell .app-top .brand>span:nth-child(2)>span{color:#70402d}
+.garage-shell .citadel-taskbar{position:relative;grid-column:1;grid-row:4}
+@media(min-width:900px){.garage-shell .workspace-window{margin-block-end:var(--window-y,0px)}}
+.garage-shell{padding-bottom:0}
+.garage-shell .app-main{scroll-margin-top:100px}
+.citadel-landing .citadel-hero h1 em{color:#ffc77e}
+body:has(.garage-shell) dialog{
+  color:#f3ede4;
+  background:#202a3e;
+  border:4px ridge #a69982;
+  --muted:#c1cce0;
+}
+body:has(.garage-shell) .dialog-title{border-color:#8a94a7}
+body:has(.garage-shell) dialog .icon-btn:focus-visible,
+body:has(.garage-shell) dialog .hardware-key:focus-visible{outline-color:#9deeff}
+.garage-shell[data-module=lab-progress] .power-circle{
+  border-radius:1px;width:min(100%,330px);height:112px;
+  border-color:#a9a0d3;box-shadow:inset 0 0 0 2px #171729;
+}
+.garage-shell[data-module=lab-progress] .power-circle>div{border-radius:1px;background:#1c2035;border-color:#8e8cae}
+.garage-shell[data-module=lab-progress] .power-circle strong{color:#efe1ff}
+.garage-shell[data-module=lab-progress] .power-circle span{color:#cfcbe5}
+.garage-shell[data-module=archive] .specimen .device-glyph{width:min(115px,83%);height:105px}
+.garage-shell[data-module=archive] .specimen{background-color:#22253c}
+.garage-shell[data-module=peer-records] .page-head{margin-bottom:14px}
+.garage-shell[data-module=academy] .story-current{border-left-color:#e4baa3;background:#32384f}
+@media(min-width:1051px){
+  .garage-shell[data-module=academy] .story-chapters{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .garage-shell[data-module=settings] .split{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .garage-shell[data-module=milestones] .badge-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:620px){
+  .garage-launcher .key-long{display:none}
+  .garage-launcher .key-short{display:inline}
+  .garage-shell .citadel-taskbar{min-height:58px}
+}
+@media(max-width:620px){
+  .launcher-eject .key-short{font-size:9px}
+}
+@media(max-width:360px){
+  .garage-shell .citadel-taskbar>span{display:none}
+}
+.garage-shell .app-top :is(button,a):focus-visible{outline-color:#0d4564}
+.tutorial-video{display:grid;gap:10px}
+.tutorial-video video{display:block;max-height:45dvh;width:100%;aspect-ratio:16/9;background:#111b30;border:1px solid #8d7f6b}
+.tutorial-video details{border:1px solid var(--edge);padding:8px 11px}
+.tutorial-video summary{cursor:pointer;color:var(--text)}
+.tutorial-video details h4{margin:12px 0 4px}
