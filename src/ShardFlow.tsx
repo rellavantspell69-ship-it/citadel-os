@@ -1,5 +1,6 @@
 import {useEffect,useRef,useState,useSyncExternalStore} from 'react';
 import {apiUrl, streamUrl, useBackend} from './backend';
+import {PlateReference, ScientificPlate} from './illustrations/ScientificPlate';
 import {PageHead} from './ui';
 import './shardflow.css';
 
@@ -265,16 +266,21 @@ export function ShardingLab({firstMission=false}:{firstMission?:boolean}={}){
     try{await navigator.clipboard.writeText(url.href);setShareStatus('Experiment link copied.');}
     catch{setShareStatus('The experiment link is ready to copy below.');}
   }
-  return <div className="shard-lab"><PageHead section="SHARDFLOW / SYNTHETIC RESEARCH" title="Central Finite Curve">Compare isolated sharding architectures with the same seeded workload. Cross-shard communication and migration are modeled delays.</PageHead>
+  return <div className="shard-lab"><PageHead section="ShardFlow" title="Central Finite Curve">Compare sharding architectures under the same simulated workload.</PageHead>
     {firstMission&&<HotspotMission session={session}/>}
+    <div className="curve-console">
     <form className="instrument shard-form" onSubmit={event=>{event.preventDefault();void submit(false);}}>
+      <h2>Experiment setup</h2>
+      <fieldset><legend>Architecture and workload</legend>
       <label>Architecture<select value={config.mode} onChange={e=>setConfig({...config,mode:e.target.value})}><option value="baseline">Non-sharded baseline</option><option value="static">Static sharding</option><option value="adaptive">Adaptive sharding</option><option disabled>Stateless verification · future</option></select></label>
       <label>Workload<select value={config.workload} onChange={e=>setConfig({...config,workload:e.target.value})}><option value="uniform">Uniform</option><option value="zipfian">Skewed</option><option value="hotspot">Persistent hotspot</option><option value="burst">Traffic burst</option></select></label>
-      {fields.map(([key,label,min,max])=><label key={key}>{label}<input type="number" min={min} max={max} required value={config[key]} onChange={e=>setConfig({...config,[key]:e.target.valueAsNumber})}/></label>)}
+      </fieldset>
       <button className="btn primary" disabled={!session||busy}>Prepare run</button>
+      {([['Traffic and capacity',fields.slice(0,3)],['Routing and timing',fields.slice(3)]] as const).map(([title,group])=>
+        <fieldset key={title}><legend>{title}</legend>{group.map(([key,label,min,max])=><label key={key}>{label}<input type="number" min={min} max={max} required value={config[key]} onChange={e=>setConfig({...config,[key]:e.target.valueAsNumber})}/></label>)}</fieldset>)}
     </form>
-    {error&&<p role="alert">{error}</p>}
-    <section className="instrument"><h2>Dimensional traffic scanner</h2>
+    <section className="instrument curve-traffic"><h2>Shard traffic</h2>
+      {run?<><ShardingScope/><PlateReference page="Central Finite Curve" mode="blueprint"/></>:<ScientificPlate page="Central Finite Curve" mode="blueprint" readout="Prepare a run to load the shard topology."/>}
       <div className="instrument-buttons">
         <button className="btn secondary" disabled={!ready||!run} onClick={()=>{if(!playing&&frame?.tick===run?.ticks)seek(0);play(!playing);}}>{playing?'Pause':'Resume'}</button>
         <button className="btn secondary" disabled={!ready||!run||frame?.tick===run.ticks} onClick={()=>{play(false);seek((frame?.tick??0)+1);}}>Single step</button>
@@ -284,10 +290,12 @@ export function ShardingLab({firstMission=false}:{firstMission?:boolean}={}){
         <button className="btn secondary" type="button" disabled={!frame||!run} onClick={()=>void copyExperiment()}>Copy experiment link</button>
       </div>
       {shareLink&&<label className="shard-share">Experiment link <input readOnly value={shareLink}/></label>}
-      <div role="status">{shareStatus}</div><ShardingScope/>
+      <div role="status">{shareStatus}</div>
       {frame&&<dl className="shard-metrics">{Object.entries(metrics).map(([key,label])=><div key={key}><dt>{label}</dt><dd>{metricText(key,frame.metrics[key])}</dd></div>)}</dl>}
     </section>
-    <section className="instrument"><h2>Research Terminal</h2><p>All architectures share a fixed total processing budget.</p>
+    </div>
+    {error&&<p role="alert">{error}</p>}
+    <section className="instrument curve-analysis"><h2>Benchmark analysis</h2><p>Each architecture uses the same total processing budget.</p>
       <label>Experiment <select value={experiment} onChange={e=>setExperiment(e.target.value)}>{[['configured','Current configuration'],['uniform','Uniform'],['zipfian','Skewed'],['hotspot','Persistent hotspot'],['burst','Sudden burst'],['scale','Increasing shard counts'],['latency','High cross-shard cost'],['threshold','Migration thresholds']].map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label>
       <label> Seeds <select aria-label="Seeds" value={seedCount} onChange={e=>setSeedCount(Number(e.target.value))}>{[1,2,3,4,5].map(count=><option key={count}>{count}</option>)}</select></label>
       <p>Each architecture receives the same workload trace for each seed, starting at the configured seed.</p>

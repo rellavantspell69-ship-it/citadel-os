@@ -5,6 +5,7 @@ import { stageNames, terminal, useBackend, type FeeQuote, type LocalState, type 
 import { demoDestinations, errorMessage, format, same, short, type Operation, type Snapshot } from './domain';
 import type { Demo } from './demo';
 import { TransferLesson } from './TransferLesson';
+import { PlateReference } from './illustrations/ScientificPlate';
 import { Clip, Modal, PageHead, Value } from './ui';
 import { SignalAperture } from './InstrumentDisplay';
 
@@ -111,7 +112,7 @@ export function Transactions({send,address,data,demo,blocked,busy,submit,progres
 
   return <>
     <div className={send?'send-heading':undefined}>
-      <PageHead section={send?'DIMENSION TRANSFERS':'VAULT TERMINAL'} title={send?'Send Portal Credits':'Citadel Bank'}>
+      <PageHead section={send?'Transfers':'Practice vault'} title={send?'Send Portal Credits':'Citadel Bank'}>
         {send?'Move practice PC between wallets or between vault accounts.':'Manage deposited practice PC and review the vault ledger.'}
       </PageHead>
       {send && <div className="lesson-answers"><button className="btn secondary" onClick={()=>setLesson(true)}>Spot the mistake</button>
@@ -119,7 +120,7 @@ export function Transactions({send,address,data,demo,blocked,busy,submit,progres
     </div>
     <div className="split banking-rack">
       <section className="panel tx-form" aria-label={send?'Transfer controls':'Vault controls'}>
-        <div className="hardware-band"><span>{send?'TRANSFER CONTROL':'VAULT CONTROL'}</span><span className="hardware-vent" aria-hidden="true"/></div>
+        <h2>{send?'Transfer controls':'Move funds'}</h2>
         <div className="tabs">{(send?['Wallet to wallet','Internal account']:['Deposit','Withdraw']).map((name,index)=><button key={name} aria-pressed={mode===index} disabled={busy||working} onClick={()=>{setMode(index);setMessage('');}}>{name}</button>)}</div>
         <p>{send?(mode?'Move recorded vault deposits.':'Send practice PC directly from your wallet.'):(mode?'Move deposited PC back to your wallet.':'Move PC into the vault. Hardhat deposits may require a separate approval.')}</p>
         <form onSubmit={handle}>
@@ -143,10 +144,10 @@ export function Transactions({send,address,data,demo,blocked,busy,submit,progres
         {progress?.transactionId && <button className="btn secondary follow-payment" onClick={()=>follow(progress.transactionId!)}>Follow in Nexus</button>}
       </section>
       <section className="panel accounting-instrument">
-        <div className="hardware-band"><span>{send?'INTENT DISPLAY':'ACCOUNTING DISPLAY'}</span><span className="hardware-vent" aria-hidden="true"/></div>
         <div className="panel-title"><div><h2>{send?'Transfer preview':'Vault accounting'}</h2><p>{demo?'Simulated network':'Local Hardhat'}</p></div><div className="feature-icon gold">{send?<Wallet size={20}/>:<Vault size={20}/>}</div></div>
         {send ? <dl className="preview-list"><div><dt>Source</dt><dd>{mode?'Vault balance':'Dimension wallet balance'}</dd></div><div><dt>Recipient</dt><dd className="mono">{recipient?short(recipient.trim()):'—'}</dd></div><div><dt>Amount</dt><dd>{raw||'0'} PC</dd></div></dl> :
           <dl className="bank-meters">{vaultStats.map(([name,value],index)=><div key={name}><dt>{name}</dt><dd>{index<2?<Value amount={value} segmented/>:format(value)} <span className="readout-unit">PC</span></dd></div>)}</dl>}
+        {!send&&<PlateReference page="PokéBank Vault" mode="engraving" readout={demo?`Simulated vault deposits · ${format(data.deposited)} PC`:local?`Local Hardhat deposits · ${format(data.deposited)} PC`:undefined}/>}
       </section>
     </div>
     {lesson && <TransferLesson close={()=>setLesson(false)}/>}

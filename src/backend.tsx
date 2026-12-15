@@ -83,7 +83,7 @@ function viewOf(raw: RawView): ServerView {
 export class ApiError extends Error {
   constructor(readonly status: number, message: string) {super(message);}
 }
-const apiOrigin = (import.meta.env.VITE_CITADEL_API_ORIGIN || '').replace(/\/$/, '');
+const apiOrigin = (import.meta.env?.VITE_CITADEL_API_ORIGIN || '').replace(/\/$/, '');
 export const apiUrl = (path: string) => apiOrigin + '/api' + path;
 export const streamUrl = (path: string) => (apiOrigin || window.location.origin).replace(/^http/, 'ws') + '/api' + path;
 async function request<T>(path: string, body?: object, headers?: Record<string,string>): Promise<T> {

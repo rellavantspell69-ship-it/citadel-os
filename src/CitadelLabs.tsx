@@ -3,7 +3,7 @@ import { concat, hashMessage, keccak256, sha256, toUtf8Bytes, verifyMessage, Wal
 import { ArrowRight } from './InstrumentIcons';
 import { terminal, useBackend, type NetworkEvent } from './backend';
 import { modules, moduleTitle, presentation, type Module } from './citadelIdentity';
-import { GarageDiagram } from './GarageHardware';
+import { PlateReference, ScientificPlate } from './illustrations/ScientificPlate';
 import { EventReadout } from './Nexus';
 import { Clip, Modal } from './ui';
 
@@ -19,6 +19,31 @@ const concepts = [
    beginner:'Approval gives a contract permission. The deposit is a second action.', developer:'ERC-20 approve updates the allowance for a spender. A subsequent transferFrom consumes that allowance and moves the tokens.'},
 ];
 
+const knowledgeBranches = [
+  ['Signature', 'Authorization', 'Execution receipt'],
+  ['Signed intent', 'Validation', 'Admit or reject'],
+  ['Allowance', 'Spend limit', 'Token transfer'],
+];
+
+function KnowledgeGraph({selected}:{selected:number}) {
+  return <figure className="knowledge-graph">
+    <svg viewBox="0 0 410 222" role="img" aria-label={`${knowledgeBranches[selected].join(' connects to ')}. Concept diagram.`}>
+      <path d="M24 32v157m362-157v157" className="graph-rail"/>
+      {knowledgeBranches.map(([topic,rule,result],index)=>{
+        const y=48+index*63;
+        return <g key={topic} className={index===selected?'graph-active':undefined}>
+          <path d={`M24 ${y}h12m88 0h10m107 0h11m122 0h12`} className="graph-line"/>
+          <rect x="36" y={y-13} width="88" height="26"/>
+          <rect x="134" y={y-13} width="107" height="26"/>
+          <rect x="252" y={y-13} width="122" height="26"/>
+          <text x="80" y={y+4}>{topic}</text><text x="187" y={y+4}>{rule}</text><text x="313" y={y+4}>{result}</text>
+        </g>;
+      })}
+    </svg>
+    <figcaption>Concept map · {concepts[selected].name}</figcaption>
+  </figure>;
+}
+
 export function Intelligence({open}:{open:Navigator}) {
   const {view,events}=useBackend();
   const [concept,setConcept]=useState(0);
@@ -29,10 +54,10 @@ export function Intelligence({open}:{open:Navigator}) {
   const recommendation=view?.recommendation;
   const event=selected?events.filter(e=>e.transactionId===selected).at(-1):events.filter(e=>e.transactionId).at(-1);
   return <>
-    <div className="citadel-screen-head"><div><span className="instrument-label">REALITY INTELLIGENCE AND CRYPTOGRAPHIC KNOWLEDGE</span><h1>R.I.C.K. Intelligence</h1><p>Analyze evidence before making assumptions. It saves paperwork in every dimension.</p></div><button className="btn secondary" aria-pressed={developer} onClick={()=>setDeveloper(!developer)}>{developer?'Developer view':'Beginner view'}</button></div>
+    <div className="citadel-screen-head"><div><h1>R.I.C.K. Intelligence</h1><p>Use transaction evidence to decide what to investigate next.</p></div><button className="btn secondary" aria-pressed={developer} onClick={()=>setDeveloper(!developer)}>{developer?'Developer view':'Beginner view'}</button></div>
     <div className="citadel-two"><section className="instrument intelligence-core"><div className="core-housing">
-      <GarageDiagram page="R.I.C.K. Intelligence"/>
-    </div><div><span className="instrument-label">INFERENCE MODE</span><h2>{recommendation?.method==='rules'?'Rule-based recommendations':'Awaiting backend status'}</h2><p>Recommendations use your session’s completed lessons. Exercise answers stay in this browser view.</p></div></section>
+      <KnowledgeGraph selected={concept}/>
+    </div><div><h2>{recommendation?.method==='rules'?'Rule-based recommendations':'Awaiting backend status'}</h2><p>Recommendations use the lessons completed in this session.</p></div></section>
       <section className="instrument"><h2>Next recommended exercise</h2>{recommendation?<><h3>{presentation(recommendation.objective)}</h3><p>{presentation(recommendation.reason)}</p><button className="btn primary" onClick={()=>open(learning[recommendation.lesson??'']??'Trainer Story')}>Open application <ArrowRight size={15}/></button></>:<p>Connect to the backend to load an exercise.</p>}
         <label htmlFor="intelligence-record">Transaction context</label><select id="intelligence-record" value={selected} onChange={e=>setSelected(e.target.value)}><option value="">Most recent event</option>{(view?.attempts??[]).map(tx=><option key={tx.id} value={tx.id}>{tx.operation} · {tx.id.slice(0,8)}</option>)}</select>
         {event&&<EventReadout event={event} developer={developer}/>}</section></div>
@@ -40,6 +65,7 @@ export function Intelligence({open}:{open:Navigator}) {
       <p>{card.question}</p><div className="lesson-answers">{card.answers.map((value,index)=><button key={value} className="btn secondary" aria-pressed={answer===index} onClick={()=>setAnswer(index)}>{value}</button>)}</div>
       {answer!==undefined&&<p role="status"><strong>{answer===card.correct?'Correct.':'Review the evidence. '}</strong> {developer?card.developer:card.beginner}</p>}
     </section>
+    <PlateReference page="R.I.C.K. Intelligence" readout={`Selected concept · ${card.name}`}/>
   </>;
 }
 
@@ -101,8 +127,8 @@ export function Cable({open}:{open:Navigator}) {
   const event=cursor===null?events.at(-1):events[cursor];
   useEffect(()=>{if(!playing)return;const timer=setInterval(()=>setCursor(value=>Math.min((value??-1)+1,events.length-1)),720);return()=>clearInterval(timer);},[playing,events.length]);
   useEffect(()=>{if(playing && cursor===events.length-1)setPlaying(false);},[cursor,playing,events.length]);
-  return <><div className="citadel-screen-head"><div><span className="instrument-label">09 / TELEVISION RECEIVER</span><h1>Interdimensional Cable</h1><p>Tune into the same ordered events that drive the Nexus.</p></div></div>
-    <div className="cable-unit"><aside aria-label="Cable channels"><GarageDiagram page="Interdimensional Cable"/>{channels.map(([name],index)=><button key={name} aria-pressed={channel===index} onClick={()=>{setChannel(index);setCursor(null);setPlaying(false);}}><span>{String(index+1).padStart(2,'0')}</span>{name}</button>)}</aside>
+  return <><div className="citadel-screen-head"><div><h1>Interdimensional Cable</h1><p>Tune each channel to a different part of the event stream.</p></div></div>
+    <div className="cable-unit"><aside aria-label="Cable channels"><div className="cable-tuner" aria-hidden="true"><span>{String(channel+1).padStart(2,'0')}</span><i/></div>{channels.map(([name],index)=><button key={name} aria-pressed={channel===index} onClick={()=>{setChannel(index);setCursor(null);setPlaying(false);}}><span>{String(index+1).padStart(2,'0')}</span>{name}</button>)}</aside>
       <section className="cable-display"><h2>{channels[channel][0]}</h2><label htmlFor="cable-origin">Event source</label>
         <select id="cable-origin" value={filter} onChange={e=>{setFilter(e.target.value as typeof filter);setCursor(null);setPlaying(false);}}><option value="all">All sources</option><option value="simulation">Simulator</option><option value="local_evm">Local Hardhat</option></select>
         <div key={channel} className="cable-picture">{event?<><EventReadout event={event} developer/>{event.transactionId&&<button className="btn secondary" onClick={()=>open('Multiverse Nexus',event.transactionId!)}>Inspect transaction in Nexus</button>}</>:<p>No events on this channel. Run a scenario or submit a practice transaction.</p>}</div>
@@ -115,7 +141,8 @@ export function Cable({open}:{open:Navigator}) {
             <span>#{row.seq}</span><span>{row.type}</span><span>{row.origin==='simulation'?'Simulator':'Hardhat'}</span>
           </button>
         </li>)}</ol>}
-      </section></div></>;
+      </section></div><PlateReference page="Interdimensional Cable" mode="crt" pulse={event?.seq}
+        readout={event?`${channels[channel][0]} · ${event.origin==='simulation'?'Simulator':'Local Hardhat'} · event ${event.seq}`:`${channels[channel][0]} · no recorded event`}/></>;
 }
 
 const consensus = [
@@ -146,8 +173,8 @@ export function ResearchLab({council,open}:{council:boolean;open:Navigator}) {
     catch {setError('The simulator could not start this experiment.');}
     finally{setWorking(false);}
   }
-  return <><div className="citadel-screen-head"><div><span className="instrument-label">{council?'10 / CONSENSUS MAINFRAME':'11 / DISTRIBUTED SYSTEMS LAB'}</span><h1>{council?'Council of Ricks':'Central Finite Curve'}</h1><p>{council?'Compare validator duties, block inclusion, finality and governance.':'Compare network layers, trust boundaries and competing histories.'}</p></div></div>
-    <div className={'citadel-two '+(!council?'curve-instrument':'')}><section className="instrument research-visual" aria-hidden="true"><GarageDiagram page={council?'Consensus Council':'Central Finite Curve'}/></section>
+  return <><div className="citadel-screen-head"><div>{council?<h1>Council of Ricks</h1>:<h2>Network boundaries</h2>}<p>{council?'Compare validator duties, block inclusion, finality and governance.':'Compare network layers, trust boundaries and competing histories.'}</p></div></div>
+    <div className={'citadel-two '+(!council?'curve-instrument':'')}><ScientificPlate page={council?'Consensus Council':'Central Finite Curve'} mode={council?'blueprint':'engraving'}/>
       <section className="instrument"><div className="tabs">{list.map(([name],index)=><button key={name} aria-pressed={selected===index} onClick={()=>setSelected(index)}>{name}</button>)}</div><h2>{list[selected][0]}</h2><p>{list[selected][1]}</p>
         <h3>{council?'Quorum experiment':'Competing-proposal experiment'}</h3>
         <button className="btn primary" disabled={!backend.stream||working||Boolean(stage?.stage&&!terminal.has(stage.stage))} onClick={()=>void run()}>{council?'Run with offline peers':'Run competing proposals'}</button>

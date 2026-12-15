@@ -41,12 +41,11 @@ export function Landing({ enter, local, docs, ready, problem, retry, stream, dri
         <div className="citadel-hero-copy">
           <div className="citadel-eyebrow"><i/> INTERDIMENSIONAL BLOCKCHAIN LAB</div>
           <h1 id="protocol-title">CITADEL<br/><em>PROTOCOL</em></h1>
-          <h2>Infinite realities. One decentralized protocol.</h2>
           <p>Run a practice transfer, follow it across a simulated peer network, and check what the ledger actually recorded.</p>
           <div className="citadel-hero-actions"><button className="btn primary" onClick={enter}>Launch workspace <ArrowRight size={17}/></button><button className="btn secondary" onClick={local}>Connect local Hardhat</button></div>
           <div className="citadel-connect" role="status"><i className={ready?'connected':''}/>{problem|| (ready ? stream?'BACKEND CONNECTED · STREAM SYNCED':'SESSION READY · SYNCING STREAM':'CONNECTING TO LOCAL BACKEND')}{problem && <button className="text-btn" onClick={retry}>Retry</button>}</div>
         </div>
-        <div className="portal-housing"><div className="hardware-band"><span>FIELD APERTURE / PF-0137</span><span className="hardware-vent" aria-hidden="true"/></div>
+        <div className="portal-housing"><div className="hardware-band"><span>Dimensional aperture</span><span className="hardware-vent" aria-hidden="true"/></div>
           <div className="portal-glass"><PortalInstrument/></div>
           <div className="portal-footplate"><span>CALIBRATION ILLUSTRATION</span><span aria-hidden="true" className="mount-screw"/></div></div>
       </section>

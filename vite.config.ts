@@ -14,7 +14,7 @@ export default defineConfig({
     {
       name: 'font-license-notices',
       async generateBundle() {
-        for (const font of ['vt323', 'ibm-plex-mono', 'space-mono', 'space-grotesk']) {
+        for (const font of ['vt323', 'ibm-plex-mono', 'ibm-plex-sans', 'space-mono', 'space-grotesk']) {
           const source = await readFile(new URL('./node_modules/@fontsource/' + font + '/LICENSE', import.meta.url), 'utf8');
           this.emitFile({ type: 'asset', fileName: 'licenses/' + font + '.txt', source });
         }

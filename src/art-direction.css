@@ -1,0 +1,157 @@
+/* Beige identifies hardware. Navy is the work surface. Phosphor belongs to displays. */
+:root {
+  --reading: 'IBM Plex Sans', 'Space Grotesk', sans-serif;
+  --bench: #151e30;
+  --bench-raised: #202c42;
+  --bench-rule: #526279;
+  --hardware: #d8c9ad;
+  --ink: #22272d;
+  --journal: #e6dbbf;
+}
+
+.garage-shell, .citadel-landing, dialog { font-family: var(--reading); }
+.garage-shell, .citadel-landing { background: var(--bench); }
+.garage-shell :is(p, li), dialog .docs p { line-height: 1.55; }
+.garage-shell :is(.page-head, .citadel-screen-head) p { max-width: 64ch; }
+.garage-shell :is(.page-head, .citadel-screen-head) h1 { font-size: clamp(38px, 5vw, 66px); line-height: .95; }
+.garage-shell :is(.panel, .instrument) h2 { font: 600 clamp(19px, 2vw, 25px)/1.2 var(--reading); }
+.garage-shell :is(.page-head, .citadel-screen-head) { border-bottom: 0; }
+.garage-shell .page-head > .pixel-tag { font: 600 .75rem var(--mono); letter-spacing: .04em; }
+.garage-shell .page-head > .pixel-tag i { display: none; }
+
+.garage-shell .app-top, .garage-shell .window-title { background: var(--hardware); box-shadow: none; }
+.garage-shell .garage-launcher {
+  grid-template-columns: minmax(0, 1fr) auto;
+  background: var(--hardware);
+  box-shadow: none;
+}
+.garage-shell[data-module=command-terminal] .garage-launcher { background: var(--hardware); box-shadow: none; }
+.garage-shell .hardware-key, .garage-shell[data-module=command-terminal] .hardware-key {
+  background: #242e40;
+  box-shadow: inset 0 -2px #0e1725;
+}
+.garage-shell .hardware-key[aria-current=page] { box-shadow: inset 0 -3px var(--garage-accent); }
+.garage-shell .garage-launcher .launcher-eject { background: #634331; min-width: 5.5rem; }
+.garage-shell .hardware-key:hover { background: #394760; }
+.garage-shell .workspace-window { background: #263247; padding: 0; outline: 0; box-shadow: none; }
+.garage-shell .window-title { margin-inline: 0; }
+.garage-shell .window-title .icon-btn { background: #303a4d; }
+.garage-shell[data-module] .window-content { background: var(--bench); border: 0; box-shadow: none; }
+.garage-shell .citadel-taskbar { background: var(--bench); box-shadow: none; }
+.garage-shell .window-content :is(.panel, .instrument) { box-shadow: none; }
+.garage-shell .window-content :is(.panel, .instrument)::before { content: none; }
+.garage-shell .btn.primary, .citadel-landing .btn.primary { background: #ecc68e; box-shadow: inset 0 -2px #8a6341; }
+.garage-shell .btn.secondary, .garage-shell .tabs button { background: #26344c; box-shadow: none; }
+.garage-shell .tabs button[aria-pressed=true] { background: #384b68; }
+.citadel-landing .landing-modules { background: #1d293e; }
+.citadel-landing .citadel-hero h1 { text-shadow: none; }
+
+/* One screen and an exposed side of the bench. */
+.garage-terminal .terminal-rack {
+  grid-template-columns: minmax(0, 1.8fr) minmax(17rem, 1fr);
+  grid-template-areas: 'radar brief' 'radar diagnostics';
+  grid-template-rows: auto 1fr;
+  gap: 1rem clamp(1rem, 3vw, 2.75rem);
+  margin-bottom: 1.6rem;
+}
+.garage-terminal :is(.briefing-bezel, .diagnostic-bezel, .terminal-brief, .terminal-diagnostics) {
+  padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none;
+}
+.garage-terminal :is(.terminal-brief, .terminal-diagnostics)::after { content: none; }
+.garage-terminal .terminal-brief h1 { font-size: clamp(39px, 4vw, 64px); text-shadow: none; }
+.garage-terminal .diagnostic-bezel h2 { font: 600 1.2rem var(--reading); margin: 0 0 .7rem; }
+.garage-terminal .diagnostic-bezel { border-top: 1px solid var(--bench-rule); padding-top: 1rem; }
+.garage-terminal .terminal-meters { grid-template-columns: minmax(0, 1fr); gap: 0; }
+.garage-terminal .terminal-meters div {
+  flex-direction: row; align-items: center; min-height: 2.5rem; background: transparent;
+  border: 0; border-bottom: 1px solid var(--bench-rule);
+}
+.garage-terminal .terminal-meters dd { flex-wrap: nowrap; }
+.garage-terminal .terminal-stream .command-lamp.online { background: #b4fa71; box-shadow: none; }
+.garage-terminal .radar-bezel { background: var(--hardware); border: 0; padding: .55rem; box-shadow: none; }
+.garage-terminal .terminal-plate { background: transparent; border: 0; }
+.garage-terminal .radar-glass { border: 3px solid #272e32; background: #0b1e27; box-shadow: none; }
+.garage-terminal .radar-controls { border: 0; background: #1b2938; }
+
+/* Observatory: the timeline shares the visualization column. */
+.garage-shell .nexus-layout { grid-template-columns: minmax(0, 1fr) minmax(14rem, 22%); gap: .75rem 1.5rem; align-items: start; }
+.nexus-module:not(.nexus-compact) .nexus-controls { grid-column: 2; grid-row: 1 / span 2; }
+.garage-shell .nexus-controls .instrument,
+.garage-shell .nexus-controls .instrument:nth-child(2) { background: transparent; border: 0; border-top: 1px solid var(--bench-rule); padding-inline: 0; }
+.garage-shell .nexus-journal { grid-column: 1; margin-top: 0; background: var(--bench-raised); border: 0; }
+.garage-shell .nexus-observatory .nexus-node-buttons, .garage-shell .nexus-telemetry div { border: 0; }
+.nexus-module .nexus-observatory { box-shadow: none; }
+.nexus-compact .nexus-journal { grid-column: 1 / -1; }
+
+/* Research scope and analysis have independent reading rhythms. */
+.curve-console { display: grid; grid-template-columns: minmax(15rem, .62fr) minmax(0, 1.38fr); gap: clamp(1rem, 3vw, 2rem); align-items: start; }
+.garage-shell .shard-form { display: grid; grid-template-columns: minmax(0, 1fr); background: var(--bench-raised); border: 0; gap: .95rem; }
+.shard-form h2 { margin: 0; }
+.shard-form fieldset { display: grid; gap: .65rem; min-inline-size: 0; margin: 0; padding: .65rem 0 0; border: 0; border-top: 1px solid var(--bench-rule); }
+.shard-form legend { padding-right: .55rem; font: 600 .95rem var(--reading); color: #f4dfb4; }
+.garage-shell .shard-form label { font: .9rem var(--reading); }
+.garage-shell .shard-form :is(input,select) { min-height: 2.55rem; font: .85rem var(--mono); }
+.garage-shell :is(.curve-traffic, .curve-analysis) { background: transparent; border: 0; border-top: 1px solid var(--bench-rule); padding-inline: 0; }
+.curve-analysis { margin-block: clamp(1rem, 3vw, 2.5rem); }
+
+/* Rule map and field journal. */
+.garage-shell[data-module=intelligence] .citadel-two { grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); gap: 1.3rem; }
+.garage-shell .intelligence-core, .garage-shell .intelligence-core + .instrument { background: transparent; border: 0; padding-inline: 0; }
+.garage-shell .intelligence-core .core-housing { min-height: 0; background: #181f34; border: 1px solid #6b6485; color: #e0d4f9; }
+.knowledge-graph { width: 100%; margin: 0; padding: .6rem; }
+.knowledge-graph svg { display: block; width: 100%; }
+.knowledge-graph :is(rect, .graph-line, .graph-rail) { stroke: #77718c; fill: none; }
+.knowledge-graph rect { fill: #202840; }
+.knowledge-graph text { text-anchor: middle; font: 10px var(--mono); fill: #e4ddf4; }
+.knowledge-graph .graph-active :is(rect, .graph-line) { stroke: #d9b9fa; }
+.knowledge-graph .graph-active rect { fill: #403052; }
+.knowledge-graph figcaption { color: #d9cce8; padding: 0 .6rem .5rem; font: .81rem var(--mono); }
+.garage-shell[data-module=academy] .story-overview { background: transparent; border: 0; padding: 0; }
+.garage-shell[data-module=academy] .story-chapters { grid-template-columns: minmax(0,1fr); gap: 0; background: var(--journal); color: var(--ink); padding: 0 clamp(.9rem, 2vw, 2rem); }
+.garage-shell[data-module=academy] .story-chapter {
+  display: grid; grid-template-columns: minmax(4rem, .23fr) minmax(0, 1fr) auto;
+  gap: 1.2rem; background: transparent; color: var(--ink); border: 0;
+  border-bottom: 1px solid #a89c82; padding: 1.1rem 0;
+}
+.garage-shell[data-module=academy] .story-chapter:last-child { border-bottom: 0; }
+.garage-shell[data-module=academy] .story-chapter :is(h2,p,.pixel-tag) { color: #263443; }
+.garage-shell[data-module=academy] .story-chapter p { max-width: 62ch; }
+.garage-shell[data-module=academy] .story-chapter .story-prerequisite { color: #6a3a25; }
+.garage-shell[data-module=academy] .story-chapter.story-current .pixel-tag { color: #704028; }
+.chapter-diagram { width: min(100%, 7rem); color: #365363; fill: none; stroke: currentColor; stroke-width: 1.35; }
+.garage-shell[data-module=academy] .story-chapters :focus-visible { outline-color: #0e516e; }
+
+/* The vault reads like a ledger, with only the balances recessed. */
+.garage-shell[data-module=citadel-bank] .banking-rack { grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); gap: clamp(1rem,3vw,2.5rem); align-items: start; }
+.garage-shell[data-module=citadel-bank] .banking-rack :is(.tx-form,.accounting-instrument) { border: 0; background: transparent; padding-inline: 0; }
+.garage-shell[data-module=citadel-bank] .bank-meters { background: #101a27; border: 0; padding: 0 .8rem; }
+.garage-shell[data-module=citadel-bank] .bank-meters > div { margin: 0; background: transparent; border: 0; border-bottom: 1px solid var(--bench-rule); padding: .65rem .2rem; }
+.garage-shell[data-module=citadel-bank] .bank-meters > div:last-child { border: 0; }
+.garage-shell[data-module=citadel-bank] .bank-meters > div:nth-child(-n+2) dd { color: #f8d39c; }
+.garage-shell[data-module=citadel-bank] .bank-meters dt { font: 1rem var(--reading); }
+
+/* Receiver hardware, channel keys and one tube. */
+.garage-shell .cable-unit { background: var(--hardware); border: 0; box-shadow: none; padding: .85rem; border-radius: .55rem; }
+.garage-shell .cable-unit aside { background: #b8aa90; border: 0; }
+.garage-shell .cable-display { border: 5px solid #2d3039; background: #132031; box-shadow: none; }
+.garage-shell .cable-display::after { content: none; }
+.garage-shell .cable-picture { background: repeating-linear-gradient(0deg, transparent 0 4px, #0002 4px 5px), #0c1c2a; }
+.cable-tuner { grid-column: 1/-1; display: flex; align-items: center; justify-content: space-between; padding: .55rem .7rem; }
+.cable-tuner span { padding: .1rem .45rem; color: #bdf299; background: #162629; font: 2rem var(--pixel); }
+.cable-tuner i { width: 35%; height: 1rem; background: repeating-linear-gradient(90deg,#4f473e 0 2px,transparent 2px 5px); }
+.garage-shell .cable-unit aside button { min-height: 2.75rem; }
+.garage-shell .cable-unit aside button[aria-pressed=true] { background: #53372c; }
+
+@media(max-width: 900px) {
+  .garage-terminal .terminal-rack { grid-template-columns: minmax(0,1fr); grid-template-areas: 'brief' 'radar' 'diagnostics'; }
+  .garage-shell .nexus-layout, .curve-console { grid-template-columns: minmax(0,1fr); }
+  .nexus-module:not(.nexus-compact) .nexus-controls { grid-column: auto; grid-row: auto; }
+  .garage-shell .nexus-journal { grid-column: 1; }
+}
+@media(max-width: 720px) {
+  .garage-shell[data-module=intelligence] .citadel-two,
+  .garage-shell[data-module=citadel-bank] .banking-rack { grid-template-columns: minmax(0, 1fr); }
+  .garage-shell[data-module=academy] .story-chapter { grid-template-columns: 3.8rem minmax(0, 1fr); gap: .65rem; }
+  .garage-shell[data-module=academy] .story-chapter > div:last-child { grid-column: 2; justify-content: flex-start; }
+  .garage-shell .garage-launcher .launcher-eject { min-width: 4.3rem; }
+}

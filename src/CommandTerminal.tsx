@@ -2,18 +2,9 @@ import { useId, useState, type ReactNode } from 'react';
 import { stageNames, useBackend, type NetworkEvent } from './backend';
 import { ArrowRight } from './InstrumentIcons';
 import { SegmentedReadout } from './InstrumentDisplay';
-import { GarageSwitchSymbol } from './GarageHardware';
-import { moduleTitle, type Module } from './citadelIdentity';
+import type { Module } from './citadelIdentity';
 import { format } from './domain';
-
-const routes = [
-  ['Multiverse Nexus','Trace propagation and consensus.'],
-  ['PokéBank Vault','Review deposits and allowances.'],
-  ['Trainer Story','Practice transfers and verification.'],
-  ['Interdimensional Cable','Tune in to recorded events.'],
-  ['Cryptography Lab','Hash and verify signed data.'],
-  ['Blockchain Explorer','Inspect blocks and receipts.'],
-] as const satisfies readonly (readonly [Module,string])[];
+import { PlateReference } from './illustrations/ScientificPlate';
 
 const anchors: Record<string, {x:number;y:number;tilt:number;scale:number}> = {
   gateway:{x:153,y:193,tilt:-18,scale:1},
@@ -118,16 +109,13 @@ export function CommandDesk({open,balances}:{open:(page:Module,transaction?:stri
   return <div className="command-desk garage-terminal">
     <div className="terminal-rack">
       <section className="terminal-bezel briefing-bezel">
-        <div className="terminal-plate"><span><Screw/> GX-137 / COMMAND DISPLAY</span><span className="hardware-vent" aria-hidden="true"/></div>
         <div className="terminal-phosphor terminal-brief">
-          <span className="terminal-tag">WORKBENCH C-137</span>
           <h1>Command Terminal</h1>
-          <p>Practice a transfer, then follow the evidence through the network.</p>
-          <div className="command-actions"><button className="btn primary" onClick={()=>open('Multiverse Nexus')}>Open Nexus <ArrowRight size={17}/></button><button className="btn secondary" onClick={()=>open('Trainer Story')}>Open academy</button></div>
+          <p>Monitor the simulator and inspect its latest transaction.</p>
         </div>
       </section>
       <section className="terminal-bezel radar-bezel" aria-labelledby="terminal-radar-title">
-        <div className="terminal-plate"><h2 id="terminal-radar-title"><Screw/> DIMENSIONAL RADAR <span className="plate-rev">DR-06 / REV G</span></h2><Screw/></div>
+        <div className="terminal-plate"><h2 id="terminal-radar-title">Dimensional radar</h2><Screw/></div>
         <div className="terminal-phosphor radar-glass"><Radar graph={simulation?.peers} events={simulatedEvents} synced={stream} close={closeRange}/></div>
         <div className="radar-controls">
           <div className="radar-legend"><span><i className="legend-received"/> Peer receipt</span><span><i className="legend-offline"/> Peer offline</span></div>
@@ -137,10 +125,9 @@ export function CommandDesk({open,balances}:{open:(page:Module,transaction?:stri
             <button className="btn secondary" aria-pressed={closeRange} onClick={()=>setCloseRange(true)}>Focus</button>
           </div>
         </div>
-        <div className="terminal-service"><span><i aria-hidden="true"/> SERVICE NOTE / KNOCKING VOIDS CALIBRATION</span><svg className="service-traces" aria-hidden="true" viewBox="0 0 123 13" fill="none" stroke="currentColor"><path d="M4 7h19l5-5h35l7 8h43M12 11h15l6-5h24l6 6h57"/><circle cx="2" cy="7" r="1.5"/><circle cx="115" cy="10" r="1.5"/></svg><span className="hardware-vent" aria-hidden="true"/></div>
       </section>
       <section className="terminal-bezel diagnostic-bezel">
-        <div className="terminal-plate"><span><Screw/> BACKEND DIAGNOSTICS</span><span className="hardware-vent" aria-hidden="true"/></div>
+        <h2>Diagnostics</h2>
         <div className="terminal-phosphor terminal-diagnostics">
           <div className="terminal-stream" role="status"><span className={'command-lamp '+(stream?'online':'')} aria-hidden="true"/>{stream?'Event stream synchronized':'Event stream disconnected'}</div>
           <dl className="terminal-meters">
@@ -156,10 +143,7 @@ export function CommandDesk({open,balances}:{open:(page:Module,transaction?:stri
         </div>
       </section>
     </div>
-    <section className="terminal-bezel terminal-patch" aria-labelledby="patchbay-title">
-      <div className="terminal-plate"><h2 id="patchbay-title"><Screw/> APPLICATION PATCH BAY</h2><span className="hardware-vent" aria-hidden="true"/></div>
-      <div className="terminal-ports">{routes.map(([page,detail])=><button type="button" key={page} onClick={()=>open(page)}><GarageSwitchSymbol page={page}/><span><strong>{moduleTitle(page)}</strong><small>{detail}</small></span><ArrowRight size={15}/></button>)}</div>
-    </section>
+    <PlateReference page="Trainer Overview" mode="crt" readout={stream?'Simulator stream synchronized':'Simulator stream disconnected'} pulse={stream ? simulatedEvents.filter(event=>event.type==='peer.received').at(-1)?.seq : undefined}/>
     {balances}
   </div>;
 }

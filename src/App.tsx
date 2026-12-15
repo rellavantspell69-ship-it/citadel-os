@@ -13,15 +13,16 @@ import { Cable, CommandPrompt, CryptographyLab, Intelligence, ResearchLab } from
 import { modules, moduleTitle } from './citadelIdentity';
 import { Transactions, type Intent } from './Transactions';
 import { CommandDesk } from './CommandTerminal';
-import { accentFor, GarageDiagram, GarageSwitchSymbol, HardwareKey, plateFor } from './GarageHardware';
+import { accentFor, GarageSwitchSymbol, HardwareKey } from './GarageHardware';
 import { MissionTransfer, ScannerMission } from './FirstMission';
 import { EventReplay } from './NetworkLab';
 import { Tutorial } from './Tutorial';
+import { PlateReference } from './illustrations/ScientificPlate';
 import { Boot, Brand, Burst, Clip, Landing, Modal, PageHead } from './ui';
 
 const pages = Object.keys(modules) as Page[];
+const embeddedPlates = new Set<Page>(['Trainer Overview','PokéBank Vault','Central Finite Curve','Consensus Council','R.I.C.K. Intelligence','Interdimensional Cable']);
 const dock:Page[] = ['Trainer Overview','Multiverse Nexus','PokéBank Vault','Send PokéCoins','Trainer Story','R.I.C.K. Intelligence'];
-const integratedArt: Page[] = ['Trainer Overview','Multiverse Nexus','R.I.C.K. Intelligence','Consensus Council','Central Finite Curve','Interdimensional Cable'];
 const tutorialKey = 'pokebank-tutorial-v1';
 const bootKey = 'pokebank-boot';
 const paymentKey = 'pokenet-pending-payment';
@@ -226,7 +227,7 @@ export default function App() {
   const outpost = onDemo ? () => setModal('outpost') : undefined;
   let screen;
   switch(page) {
-    case 'Trainer Story': screen = <><button className="btn secondary" onClick={startMission}>Start guided first mission</button><TrainerStory demo={demo} offline={onDemo} useDemo={switchDemo} outpost={()=>setModal('outpost')} history={()=>open('Transaction History')}/></>; break;
+    case 'Trainer Story': screen = <TrainerStory demo={demo} offline={onDemo} useDemo={switchDemo} startMission={startMission} outpost={()=>setModal('outpost')} history={()=>open('Transaction History')}/>; break;
     case 'Trainer Overview': screen = <CommandDesk open={open} balances={<details className="instrument"><summary>Operator balances and activity</summary><Overview trainer={trainer} created={onDemo ? demo.created : items.at(-1)?.time || 0} open={open} outpost={outpost} outpostComplete={Boolean(demo.training.outpost)}/></details>} />; break;
     case 'PokéBank Vault':
     case 'Send PokéCoins': screen = <Transactions key={page+key} send={page==='Send PokéCoins'} address={address} bank={bank} data={data} demo={onDemo}
@@ -260,11 +261,10 @@ export default function App() {
       <div className="app-shell garage-shell" data-module={modules[page][1]} style={accentFor(page)}>
         <a className="garage-skip" href="#workbench" onClick={event=>{event.preventDefault();document.getElementById("workbench")?.focus();}}>Skip to workspace</a>
         <header className="app-top">
-          <div className="app-top-left"><button className="brand-link" onClick={home}><Brand/><span className="sr-only"> Home</span></button><span className="garage-edition">GARAGE EDITION</span></div>
+          <div className="app-top-left"><button className="brand-link" onClick={home}><Brand/><span className="sr-only"> Home</span></button></div>
           <div className="top-actions"><span className={'pill network '+(backend.stream?'ok':'wait')}><Radio size={14}/> {network} · {backend.stream?'SYNCED':'OFFLINE'}</span><button className="icon-btn notifications" aria-label="Notifications" onClick={()=>{setModal('notifications');setUnread(false);}}><Bell size={19}/>{unread && <i/>}</button><button className="icon-btn top-settings" aria-label="Settings" onClick={()=>open('Settings')}><SettingsIcon size={19}/></button><button className="wallet-btn" onClick={()=>setModal('connection')}><Wallet size={16}/><span>{onDemo?'Demo wallet':address?short(address):'Connect'}</span></button></div>
         </header>
         <nav className="garage-launcher" aria-label="Dimensional navigation">
-          <div className="launcher-plate" aria-hidden="true"><span className="mount-screw"/><span>APP SELECTOR</span><span className="hardware-vent"/></div>
           <div className="launcher-keys">{dock.map(item=><HardwareKey key={item} page={item} current={page} open={open} compact instrument={page==='Trainer Overview'}/>)}</div>
           <button className="hardware-key launcher-eject" onClick={()=>setLauncher(true)} aria-haspopup="dialog" aria-label="All applications">{page==='Trainer Overview'?<GarageSwitchSymbol page="launcher"/>:<LayoutGrid size={19}/>}<span className="key-long">All applications</span><span className="key-short" aria-hidden="true">Applications</span></button>
         </nav>
@@ -287,11 +287,12 @@ export default function App() {
             <article hidden={minimized} className={'workspace-window '+(maximized?'window-max':'')} style={{'--window-x':position.x+'px','--window-y':position.y+'px'} as React.CSSProperties}>
               <header className="window-title" onPointerDown={event=>{if(maximized||window.innerWidth<900||(event.target as Element).closest('button'))return;event.currentTarget.setPointerCapture(event.pointerId);drag.current={x:event.clientX,y:event.clientY,left:position.x,top:position.y};}}
                 onPointerMove={event=>{if(drag.current)setPosition({x:Math.max(-30,Math.min(170,drag.current.left+event.clientX-drag.current.x)),y:Math.max(0,Math.min(140,drag.current.top+event.clientY-drag.current.y))});}} onPointerUp={()=>{drag.current=undefined;}} onPointerCancel={()=>{drag.current=undefined;}}>
-                <span className="window-identifier"><i aria-hidden="true"/><span>{plateFor(page).serial} / {moduleTitle(page)}</span></span><div><button className="icon-btn" aria-label="Minimize window" onClick={()=>setMinimized(true)}><Minus size={14}/></button><button className="icon-btn" aria-label={maximized?'Restore window size':'Maximize window'} onClick={()=>{setMaximized(!maximized);setPosition({x:0,y:0});}}><Maximize2 size={14}/></button><button className="icon-btn" aria-label="Close window" onClick={home}><X size={15}/></button></div></header>
-              <div key={page} className="window-content portal-travel">{!integratedArt.includes(page)&&<div className="module-etching"><GarageDiagram page={page}/></div>}{screen}</div>
+                <span className="window-identifier"><i aria-hidden="true"/><span>{moduleTitle(page)}</span></span><div><button className="icon-btn" aria-label="Minimize window" onClick={()=>setMinimized(true)}><Minus size={14}/></button><button className="icon-btn" aria-label={maximized?'Restore window size':'Maximize window'} onClick={()=>{setMaximized(!maximized);setPosition({x:0,y:0});}}><Maximize2 size={14}/></button><button className="icon-btn" aria-label="Close window" onClick={home}><X size={15}/></button></div></header>
+              <div key={page} className="window-content">{screen}{!embeddedPlates.has(page)&&
+                <PlateReference page={page} mode={page==='Trainer Story'||page==='Achievements'?'engraving':page==='Blockchain Explorer'?'crt':'blueprint'}/>}</div>
             </article>
         </main>
-        <footer className="citadel-taskbar"><button className="btn primary" onClick={()=>setLauncher(true)}><LayoutGrid size={16}/> Applications</button><button className="btn secondary" onClick={()=>setPrompt(true)}><Terminal size={16}/> Terminal</button><button className="task-current" onClick={()=>setMinimized(false)}>{moduleTitle(page)}</button><span>CHASSIS C-137 · REV G</span></footer>
+        <footer className="citadel-taskbar"><button className="btn secondary" onClick={()=>setPrompt(true)}><Terminal size={16}/> Terminal</button>{minimized&&<button className="task-current" onClick={()=>setMinimized(false)}>{moduleTitle(page)}</button>}</footer>
       </div>}
     </div>
     <AnimatePresence>{bootCurtain}</AnimatePresence>

@@ -72,7 +72,7 @@ export function Nexus({initialTx,compact=false}:{initialTx?:string;compact?:bool
   const chain=frame.origin==='simulation'?backend.view?.simulatedNetworks?.chainId:backend.view?.local?.chainId;
 
   return <section className={'nexus-module '+(compact?'nexus-compact':'')}>
-    {!compact && <div className="citadel-screen-head"><div><span className="instrument-label">NETWORK INSTRUMENT / NX-06</span><h1>Multiverse Nexus</h1><p>Inspect simulated propagation and local Hardhat execution in 2D or 3D.</p></div><span className={'instrument-chip '+(backend.stream?'is-online':'is-offline')}><CircleDot size={14}/>{backend.stream?'STREAM SYNCED':'STREAM OFFLINE'}</span></div>}
+    {!compact && <div className="citadel-screen-head"><div><h1>Multiverse Nexus</h1><p>Observe how a transaction moves through the network.</p></div><span className={'instrument-chip '+(backend.stream?'is-online':'is-offline')}><CircleDot size={14}/>{backend.stream?'Stream synced':'Stream offline'}</span></div>}
     <div className="nexus-layout">
       <Observatory frame={frame} selected={selectedNode?.id??''} select={setSelected} compact={compact} replaying={cursor!==null} chain={chain}/>
       <aside className="nexus-controls" aria-label="Observatory controls and inspection">
@@ -86,9 +86,8 @@ export function Nexus({initialTx,compact=false}:{initialTx?:string;compact?:bool
         </section>
         <NodeInspector frame={frame} node={selectedNode} stream={backend.stream}/>
       </aside>
-    </div>
     <section className="nexus-journal instrument">
-      <div className="citadel-screen-head"><div><span className="instrument-label">SESSION EVENT JOURNAL</span><h2>Transaction telemetry</h2></div><button className="btn secondary" aria-pressed={developer} onClick={()=>setDeveloper(!developer)}>{developer?'Developer view':'Beginner view'}</button></div>
+      <div className="citadel-screen-head"><h2>Event timeline</h2><button className="btn secondary" aria-pressed={developer} onClick={()=>setDeveloper(!developer)}>{developer?'Developer view':'Beginner view'}</button></div>
       <div className="instrument-buttons">
         <button className="icon-btn" aria-label="Previous event" disabled={!history.length} onClick={()=>{setPlaying(false);setCursor(step=>Math.max(0,(step??history.length)-1));}}><StepBack size={17}/></button>
         <button className="icon-btn" aria-label={playing?'Pause replay':'Play replay'} disabled={!history.length} onClick={()=>{if(!playing&&(cursor===null||cursor>=history.length-1))setCursor(0);setPlaying(!playing);}}>{playing?<Pause size={17}/>:<Play size={17}/>}</button>
@@ -104,5 +103,6 @@ export function Nexus({initialTx,compact=false}:{initialTx?:string;compact?:bool
         </div>):<p>The session has no active transaction tasks.</p>}
       </details>
     </section>
+    </div>
   </section>;
 }
